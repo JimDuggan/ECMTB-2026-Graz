@@ -1,0 +1,668 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+	<header>
+		<smile version="1.0" namespace="std, isee" uses_arrays="2"/>
+		<name>SIR Arrayed</name>
+		<uuid>ff4bf241-7c32-4926-9313-1d3cebccaf8f</uuid>
+		<vendor>isee systems, inc.</vendor>
+		<product version="4.1.2" isee:build_number="3810" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+	</header>
+	<ai_information>
+		<status verified="true" trusted="true" tampered="false" uses="false" analyzed="false" log_truncated="false" timestamp="1771431622" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="false" want_log="false" sampling="1" signature="aD0+oVTJXJkWipZSvSCWHjn5XlEolvMGyBcTAFfWdPvS4kUS3T6wO6XNyWTKZpe8mQ9uCqq08GCQKrFrby+zDw=="/>
+	</ai_information>
+	<sim_specs isee:sim_duration="0" isee:run_prefix="Run" isee:simulation_delay="0" isee:restore_on_start="false" method="Euler" time_units="Days" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="true" isee:loop_scores="true" isee:loop_exhaustive_allowed="1000">
+		<start>1</start>
+		<stop>100</stop>
+		<dt reciprocal="true">8</dt>
+	</sim_specs>
+	<dimensions>
+		<dim name="Cohort">
+			<elem name='"A00-04"'/>
+			<elem name='"A05-14"'/>
+			<elem name='"A15-29"'/>
+			<elem name='"A30-44"'/>
+			<elem name='"A45-64"'/>
+			<elem name='"A65+"'/>
+		</dim>
+	</dimensions>
+	<isee:prefs saved_runs="5" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+		<isee:tag_styles>
+			<isee:tag_style tag="Interface"/>
+			<isee:tag_style tag="Output"/>
+			<isee:tag_style tag="Parameter"/>
+			<isee:tag_style tag="Policy"/>
+		</isee:tag_styles>
+	</isee:prefs>
+	<isee:multiplayer_settings include_chat="true" allow_observers="false" advance_time_increment="1" max_advance_time_in_ms="0" model_stops_when_players_drop="false" observer_start_page="home_page" enabled="false"/>
+	<isee:time_formats default_format="Builtin">
+		<isee:time_format name="Builtin" type="adaptive"/>
+	</isee:time_formats>
+	<isee:number_format_extenders/>
+	<default_format/>
+	<model_units>
+		<unit name="Dimensionless">
+			<eqn>1</eqn>
+			<alias>dmnl</alias>
+			<alias>unitless</alias>
+			<alias>fraction</alias>
+		</unit>
+		<unit name="People">
+			<eqn/>
+			<alias>person</alias>
+			<alias>persons</alias>
+		</unit>
+		<unit name="Days">
+			<eqn/>
+			<alias>day</alias>
+		</unit>
+	</model_units>
+	<model>
+		<variables>
+			<stock name="S">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>N-1</eqn>
+				<outflow>IR</outflow>
+				<units>People</units>
+			</stock>
+			<aux name="N">
+				<doc>NL Population 2026 scaled by 20</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<element subscript='"A00-04"'>
+					<eqn>42600</eqn>
+				</element>
+				<element subscript='"A05-14"'>
+					<eqn>91350</eqn>
+				</element>
+				<element subscript='"A15-29"'>
+					<eqn>182200</eqn>
+				</element>
+				<element subscript='"A30-44"'>
+					<eqn>163300</eqn>
+				</element>
+				<element subscript='"A45-64"'>
+					<eqn>235600</eqn>
+				</element>
+				<element subscript='"A65+"'>
+					<eqn>191700</eqn>
+				</element>
+				<units>People</units>
+			</aux>
+			<aux name="Total N">
+				<eqn>SUM(N)</eqn>
+				<units>People</units>
+			</aux>
+			<stock name="I">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>1</eqn>
+				<inflow>IR</inflow>
+				<outflow>RR</outflow>
+				<units>People</units>
+			</stock>
+			<flow name="IR">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>S*Lambda</eqn>
+				<non_negative/>
+				<units>People/Days</units>
+			</flow>
+			<aux name="U">
+				<doc>${Parameter}
+Susceptibility of an age cohort</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<element subscript='"A00-04"'>
+					<eqn>0.08</eqn>
+				</element>
+				<element subscript='"A05-14"'>
+					<eqn>0.08</eqn>
+				</element>
+				<element subscript='"A15-29"'>
+					<eqn>0.08</eqn>
+				</element>
+				<element subscript='"A30-44"'>
+					<eqn>0.08</eqn>
+				</element>
+				<element subscript='"A45-64"'>
+					<eqn>0.08</eqn>
+				</element>
+				<element subscript='"A65+"'>
+					<eqn>0.15</eqn>
+				</element>
+				<units>Dimensionless</units>
+			</aux>
+			<stock name="R">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>0</eqn>
+				<inflow>RR</inflow>
+				<units>People</units>
+			</stock>
+			<flow name="RR">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>I/D</eqn>
+				<non_negative/>
+				<units>People/Days</units>
+			</flow>
+			<aux name="D">
+				<doc>Recovery delays</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>2</eqn>
+				<units>Days</units>
+			</aux>
+			<aux name="C">
+				<doc>NL Contact patterns, based on Polymod</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+					<dim name="Cohort"/>
+				</dimensions>
+				<element subscript='"A00-04", "A00-04"'>
+					<eqn>3.7188</eqn>
+				</element>
+				<element subscript='"A00-04", "A05-14"'>
+					<eqn>2.3128</eqn>
+				</element>
+				<element subscript='"A00-04", "A15-29"'>
+					<eqn>1.0762</eqn>
+				</element>
+				<element subscript='"A00-04", "A30-44"'>
+					<eqn>4.3065</eqn>
+				</element>
+				<element subscript='"A00-04", "A45-64"'>
+					<eqn>1.2111</eqn>
+				</element>
+				<element subscript='"A00-04", "A65+"'>
+					<eqn>0.3342</eqn>
+				</element>
+				<element subscript='"A05-14", "A00-04"'>
+					<eqn>1.0786</eqn>
+				</element>
+				<element subscript='"A05-14", "A05-14"'>
+					<eqn>12.6809</eqn>
+				</element>
+				<element subscript='"A05-14", "A15-29"'>
+					<eqn>2.0301</eqn>
+				</element>
+				<element subscript='"A05-14", "A30-44"'>
+					<eqn>3.7771</eqn>
+				</element>
+				<element subscript='"A05-14", "A45-64"'>
+					<eqn>1.7636</eqn>
+				</element>
+				<element subscript='"A05-14", "A65+"'>
+					<eqn>0.6416</eqn>
+				</element>
+				<element subscript='"A15-29", "A00-04"'>
+					<eqn>0.2516</eqn>
+				</element>
+				<element subscript='"A15-29", "A05-14"'>
+					<eqn>1.0178</eqn>
+				</element>
+				<element subscript='"A15-29", "A15-29"'>
+					<eqn>6.4286</eqn>
+				</element>
+				<element subscript='"A15-29", "A30-44"'>
+					<eqn>2.8280</eqn>
+				</element>
+				<element subscript='"A15-29", "A45-64"'>
+					<eqn>2.8068</eqn>
+				</element>
+				<element subscript='"A15-29", "A65+"'>
+					<eqn>0.6041</eqn>
+				</element>
+				<element subscript='"A30-44", "A00-04"'>
+					<eqn>1.1234</eqn>
+				</element>
+				<element subscript='"A30-44", "A05-14"'>
+					<eqn>2.21129</eqn>
+				</element>
+				<element subscript='"A30-44", "A15-29"'>
+					<eqn>3.1553</eqn>
+				</element>
+				<element subscript='"A30-44", "A30-44"'>
+					<eqn>7.4643</eqn>
+				</element>
+				<element subscript='"A30-44", "A45-64"'>
+					<eqn>4.3252</eqn>
+				</element>
+				<element subscript='"A30-44", "A65+"'>
+					<eqn>1.3626</eqn>
+				</element>
+				<element subscript='"A45-64", "A00-04"'>
+					<eqn>0.2190</eqn>
+				</element>
+				<element subscript='"A45-64", "A05-14"'>
+					<eqn>0.6838</eqn>
+				</element>
+				<element subscript='"A45-64", "A15-29"'>
+					<eqn>2.1706</eqn>
+				</element>
+				<element subscript='"A45-64", "A30-44"'>
+					<eqn>2.9979</eqn>
+				</element>
+				<element subscript='"A45-64", "A45-64"'>
+					<eqn>4.8966</eqn>
+				</element>
+				<element subscript='"A45-64", "A65+"'>
+					<eqn>1.5060</eqn>
+				</element>
+				<element subscript='"A65+", "A00-04"'>
+					<eqn>0.0743</eqn>
+				</element>
+				<element subscript='"A65+", "A05-14"'>
+					<eqn>0.3057</eqn>
+				</element>
+				<element subscript='"A65+", "A15-29"'>
+					<eqn>0.5741</eqn>
+				</element>
+				<element subscript='"A65+", "A30-44"'>
+					<eqn>1.1607</eqn>
+				</element>
+				<element subscript='"A65+", "A45-64"'>
+					<eqn>1.8509</eqn>
+				</element>
+				<element subscript='"A65+", "A65+"'>
+					<eqn>2.4783</eqn>
+				</element>
+				<units>1/Days</units>
+			</aux>
+			<aux name="Per Capital Contact Matrix">
+				<doc>Per capital contact matrix derived from polymod</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>Mobility_Matrix*C/N[Cohort]</eqn>
+				<units>1/day/People</units>
+			</aux>
+			<aux name="Lambda Internediate">
+				<doc>Need two steps for the matrix multiplication, this is step 1.</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>Per_Capital_Contact_Matrix*I[Cohort]</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="Lambda">
+				<doc>The force of infection. Completes the matrix multiplication. Overall force of infection similar to IEMAG age cohort paper (which was based on Davies et al).</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>U* SUM(Lambda_Internediate[Cohort,*])</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="Mobility Matrix">
+				<doc>Mobility multiplier, can be used for interventions</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+					<dim name="Cohort"/>
+				</dimensions>
+				<element subscript='"A00-04", "A00-04"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A00-04", "A05-14"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A00-04", "A15-29"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A00-04", "A30-44"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A00-04", "A45-64"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A00-04", "A65+"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A05-14", "A00-04"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A05-14", "A05-14"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A05-14", "A15-29"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A05-14", "A30-44"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A05-14", "A45-64"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A05-14", "A65+"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A15-29", "A00-04"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A15-29", "A05-14"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A15-29", "A15-29"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A15-29", "A30-44"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A15-29", "A45-64"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A15-29", "A65+"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A30-44", "A00-04"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A30-44", "A05-14"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A30-44", "A15-29"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A30-44", "A30-44"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A30-44", "A45-64"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A30-44", "A65+"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A45-64", "A00-04"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A45-64", "A05-14"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A45-64", "A15-29"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A45-64", "A30-44"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A45-64", "A45-64"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A45-64", "A65+"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A65+", "A00-04"'>
+					<eqn>10</eqn>
+				</element>
+				<element subscript='"A65+", "A05-14"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A65+", "A15-29"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A65+", "A30-44"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A65+", "A45-64"'>
+					<eqn>1</eqn>
+				</element>
+				<element subscript='"A65+", "A65+"'>
+					<eqn>1</eqn>
+				</element>
+			</aux>
+			<aux name="Attack Rate">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>R/N</eqn>
+			</aux>
+			<aux name="NGM">
+				<doc>Next generation matrix, useful for checking R0 values</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>U[Cohort]*C*D[Cohort]</eqn>
+			</aux>
+		</variables>
+		<views>
+			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+					<isee:series_styles>
+						<isee:series_style color="blue" thickness="1"/>
+						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF7F00" thickness="1"/>
+						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF007F" thickness="1"/>
+						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#C8C8C8" thickness="1"/>
+					</isee:series_styles>
+				</graph>
+				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
+				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
+				<slider color="#0075FF" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:stacked_container color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:sim_speed_slider color="black" background="white"/>
+				<isee:time_slider color="#E95F74" background="silver"/>
+				<isee:pie_input color="black" background="white" font_size="12pt" legend_position="bottom" isee:transparent="false"/>
+				<knob color="#66CC66" background="#E0E0E0" font_size="12pt" label_side="bottom" wrap_title="true"/>
+				<numeric_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<isee:dropdown_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<switch color="black" background="#E0E0E0" font_size="12pt" label_side="top" wrap_title="true" isee:appearance="switch" isee:on_color="green"/>
+				<options color="black" background="white" appearance="radio-buttons" arrangement="vertical"/>
+				<graphical_input color="black" background="#E0E0E0" font_size="12pt" isee:show_hover_tip="true"/>
+				<group_input color="black" background="#E0E0E0" font_size="12pt"/>
+				<lamp color="black" background="white" font_size="9pt"/>
+				<gauge color="black" background="white" font_size="9pt" needle_color="#F09F72" bar_color="#EEEEEE" bar_progress_color="black" appearance="radial" num_major_ticks="11" num_minor_ticks="1" show_numeric_value="true"/>
+				<isee:spatial_map color="black" background="white" font_size="12pt"/>
+				<isee:animation_object color="black" background="white" font_size="12pt"/>
+				<isee:navigation_widget color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="6" appearance="tabs" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:shape color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid" opacity="1" transparent_background="true" corner_radius="1"/>
+				<isee:selector color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
+				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			</style>
+			<view isee:show_pages="false" background="white" page_width="797" page_height="577" isee:page_cols="2" isee:page_rows="2" isee:scroll_x="7" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="45" height="35"/>
+					</stock>
+					<flow color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</flow>
+					<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="9pt" label_side="bottom"/>
+					<module color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="55" height="45"/>
+					</module>
+					<aux color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</aux>
+					<group color="red" background="white" font_color="red" font_size="9pt"/>
+					<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
+					<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+					<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+					<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+					<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+						<isee:series_styles>
+							<isee:series_style color="blue" thickness="1"/>
+							<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF7F00" thickness="1"/>
+							<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF007F" thickness="1"/>
+							<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#C8C8C8" thickness="1"/>
+						</isee:series_styles>
+					</graph>
+					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				</style>
+				<stock label_side="center" x="288.402" y="198.297" width="72.6172" height="50.4102" name="S"/>
+				<aux x="237.066" y="453.932" width="23.0039" height="23.0039" name="N"/>
+				<aux x="162.523" y="515.809" name="Total N"/>
+				<connector uid="1" angle="253.236">
+					<from>N</from>
+					<to>Total_N</to>
+				</connector>
+				<stacked_container uid="2" x="626.25" y="124.754" width="638.918" height="628.281" minimized="true">
+					<table orientation="horizontal" interval="1" report_balances="beginning" report_flows="instantaneous" width="638.918" height="628.281">
+						<item type="time"/>
+						<item>
+							<format precision="full" scale_by="scientific"/>
+							<entity name="Lambda[*]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<stock label_side="center" x="569.539" y="199.371" width="65.3984" height="54.0508" name="I"/>
+				<flow x="459.279" y="224.039" name="IR">
+					<pts>
+						<pt x="361.02" y="224.039"/>
+						<pt x="569.539" y="224.039"/>
+					</pts>
+				</flow>
+				<connector uid="4" angle="323.239">
+					<from>S</from>
+					<to>IR</to>
+				</connector>
+				<aux x="350.426" y="317.105" name="U"/>
+				<stock label_side="center" x="837.508" y="201.293" width="65.8906" height="50.207" name="R"/>
+				<flow x="730.223" y="226.396" name="RR">
+					<pts>
+						<pt x="634.938" y="226.396"/>
+						<pt x="837.508" y="226.396"/>
+					</pts>
+				</flow>
+				<connector uid="5" angle="321.865">
+					<from>I</from>
+					<to>RR</to>
+				</connector>
+				<aux x="793.281" y="343.25" name="D"/>
+				<connector uid="6" angle="142.188">
+					<from>D</from>
+					<to>RR</to>
+				</connector>
+				<aux x="397.871" y="465.434" name="C"/>
+				<aux x="332.426" y="397.715" name="Per Capital Contact Matrix"/>
+				<connector uid="8" angle="117.5">
+					<from>C</from>
+					<to>Per_Capital_Contact_Matrix</to>
+				</connector>
+				<connector uid="11" angle="73.4301">
+					<from>N</from>
+					<to>Per_Capital_Contact_Matrix</to>
+				</connector>
+				<aux x="514.195" y="361.25" name="Lambda Internediate"/>
+				<connector uid="12" angle="31.3819">
+					<from>Per_Capital_Contact_Matrix</from>
+					<to>Lambda_Internediate</to>
+				</connector>
+				<connector uid="13" angle="281.898">
+					<from>I</from>
+					<to>Lambda_Internediate</to>
+				</connector>
+				<aux x="434.84" y="299.105" name="Lambda"/>
+				<connector uid="14" angle="141.935">
+					<from>Lambda_Internediate</from>
+					<to>Lambda</to>
+				</connector>
+				<connector uid="15" angle="95.2556">
+					<from>Lambda</from>
+					<to>IR</to>
+				</connector>
+				<connector uid="16" angle="352.849">
+					<from>U</from>
+					<to>Lambda</to>
+				</connector>
+				<stacked_container uid="17" x="531.172" y="503.141" width="628.02" height="342.117" minimized="true">
+					<graph width="628.02" height="342.117" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="Lambda[*]"/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<stacked_container uid="18" x="179.199" y="276.629" width="1052.26" height="512.32" minimized="true">
+					<table orientation="horizontal" interval="1" report_balances="beginning" report_flows="instantaneous" width="1052.26" height="512.32">
+						<item type="time"/>
+						<item>
+							<format precision="full" scale_by="scientific"/>
+							<entity name="Per_Capital_Contact_Matrix[*, *]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<stacked_container uid="19" x="761.547" y="370.25" width="614.266" height="307.68" minimized="true">
+					<table orientation="horizontal" interval="1" report_balances="beginning" report_flows="instantaneous" width="614.266" height="307.68">
+						<item type="time"/>
+						<item>
+							<format precision="full" scale_by="scientific"/>
+							<entity name="Lambda_Internediate[*, *]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<aux x="95.6563" y="350.086" name="Mobility Matrix"/>
+				<connector uid="20" angle="14.9768">
+					<from>Mobility_Matrix</from>
+					<to>Per_Capital_Contact_Matrix</to>
+				</connector>
+				<aux x="893.316" y="80.3047" name="Attack Rate"/>
+				<connector uid="21" angle="91.7832">
+					<from>R</from>
+					<to>Attack_Rate</to>
+				</connector>
+				<connector uid="22" angle="176.696">
+					<from>
+						<alias uid="23"/>
+					</from>
+					<to>Attack_Rate</to>
+				</connector>
+				<stacked_container uid="24" x="540.262" y="494.09" width="526.262" height="276.84" minimized="true">
+					<graph width="526.262" height="276.84" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="Attack_Rate[*]"/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<aux x="434.84" y="550.004" name="NGM"/>
+				<connector uid="27" angle="223.255">
+					<from>D</from>
+					<to>NGM</to>
+				</connector>
+				<connector uid="28" angle="260.706">
+					<from>C</from>
+					<to>NGM</to>
+				</connector>
+				<connector uid="29" angle="325.39">
+					<from>U</from>
+					<to>NGM</to>
+				</connector>
+				<alias font_style="italic" uid="23" x="956.24" y="45.6777" width="23.0039" height="23.0039">
+					<of>N</of>
+				</alias>
+			</view>
+		</views>
+	</model>
+</xmile>
+
