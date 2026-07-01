@@ -2,13 +2,13 @@
 <xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
 	<header>
 		<smile version="1.0" namespace="std, isee" uses_arrays="2"/>
-		<name>ISDC SEIR v3.2</name>
+		<name>SEIRABV v3.2</name>
 		<uuid>ff4bf241-7c32-4926-9313-1d3cebccaf8f</uuid>
 		<vendor>isee systems, inc.</vendor>
 		<product version="4.3.1" isee:build_number="3962" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
-		<status verified="true" mixed="false" trusted="true" tampered="false" uses="false" analyzed="false" log_truncated="false" timestamp="1782714206" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="false" want_log="false" sampling="1" signature="SjvvrB7L2mJ9MeNe3YBGwThcWQFyr6uEX06VCeyQotinsRT1oHXKE0ewRtDNbmGPtcBgkQM2c7gKWjLBYWzdAQ=="/>
+		<status verified="true" mixed="false" trusted="true" tampered="false" uses="false" analyzed="false" log_truncated="false" timestamp="1782916966" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="false" want_log="false" sampling="1" signature="F8veq25wcmYtlUHSXWXgNoXxSek1OfnCMFGvgfo4conpEv+6qgENsliLK3NNqQSBo5L5o+dBhUL04xcPBJBnAA=="/>
 	</ai_information>
 	<sim_specs isee:sim_duration="0" isee:run_prefix="Run" isee:simulation_delay="0" isee:restore_on_start="false" method="Euler" time_units="Days" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="true" isee:loop_scores="true" isee:loop_exhaustive_allowed="1000">
 		<start>0</start>
@@ -313,7 +313,7 @@ Susceptibility of an age cohort</doc>
 					<dim name="Cohort"/>
 					<dim name="Cohort"/>
 				</dimensions>
-				<eqn>C/N[Cohort]</eqn>
+				<eqn>C/N[@2]</eqn>
 				<units>1/day/People</units>
 			</aux>
 			<aux name="Lambda Internediate">
@@ -333,7 +333,7 @@ Susceptibility of an age cohort</doc>
 				<eqn>U* SUM(Lambda_Internediate[Cohort,*])</eqn>
 				<units>1/Days</units>
 			</aux>
-			<aux name="Attack Rate">
+			<aux name="Attack Rate Virus">
 				<eqn>(SUM(R)+SUM(RH))/SUM(N)</eqn>
 				<units>Dimensionless</units>
 			</aux>
@@ -447,7 +447,7 @@ Susceptibility of an age cohort</doc>
 				<non_negative/>
 				<units>People/Days</units>
 			</flow>
-			<aux name="PAYOFF">
+			<aux name="H Attack Rate">
 				<eqn>SUM(RH)/SUM(N)</eqn>
 				<units>Dimensionless</units>
 			</aux>
@@ -618,15 +618,15 @@ Susceptibility of an age cohort</doc>
 				<units>Vaccines</units>
 			</aux>
 			<aux name="Vaccinate 45-65P">
-				<eqn>1</eqn>
+				<eqn>0</eqn>
 				<units>Dimensionless</units>
 			</aux>
 			<aux name="Vaccinate 15-44">
-				<eqn>1</eqn>
+				<eqn>0</eqn>
 				<units>Dimensionless</units>
 			</aux>
 			<aux name="Vaccinate 00-14">
-				<eqn>1</eqn>
+				<eqn>0</eqn>
 				<units>Dimensionless</units>
 			</aux>
 			<aux name="Hospitalisation Multiplier">
@@ -692,13 +692,13 @@ Susceptibility of an age cohort</doc>
 				</element>
 			</aux>
 			<aux name="Mobility Reduction 00-14">
-				<eqn>0</eqn>
+				<eqn>1</eqn>
 			</aux>
 			<aux name="Mobility Reduction 15-44">
 				<eqn>1</eqn>
 			</aux>
 			<aux name="Mobility Reduction 45-65P">
-				<eqn>0</eqn>
+				<eqn>1</eqn>
 			</aux>
 			<aux name="ALPHA-00-04">
 				<eqn>0.0403</eqn>
@@ -713,7 +713,7 @@ Susceptibility of an age cohort</doc>
 				<eqn>0.0403</eqn>
 			</aux>
 			<aux name="ALPHA-45-64">
-				<eqn>0.05888</eqn>
+				<eqn>0.0588845</eqn>
 			</aux>
 			<aux name="ALPHA-65+">
 				<eqn>0.0906</eqn>
@@ -728,22 +728,22 @@ Susceptibility of an age cohort</doc>
 				<eqn>IF Use_Cases_Flag = 1 THEN Reported_Incidence ELSE Reported_Hospitalisations</eqn>
 			</aux>
 			<aux name="U 00-04">
-				<eqn>0.0642</eqn>
+				<eqn>0.147</eqn>
 			</aux>
 			<aux name="U 05-14">
-				<eqn>0.0384</eqn>
+				<eqn>0.0509</eqn>
 			</aux>
 			<aux name="U 15-29">
-				<eqn>0.102</eqn>
+				<eqn>0.109</eqn>
 			</aux>
 			<aux name="U 30-44">
-				<eqn>0.0428</eqn>
+				<eqn>0.0442</eqn>
 			</aux>
 			<aux name="U 45-64">
 				<eqn>0.0693</eqn>
 			</aux>
 			<aux name="U 65P">
-				<eqn>0.126</eqn>
+				<eqn>0.191</eqn>
 			</aux>
 			<stock name="Reported\nHospitalisations">
 				<eqn>0</eqn>
@@ -759,10 +759,20 @@ Susceptibility of an age cohort</doc>
 				<eqn>SUM(RRH)</eqn>
 			</aux>
 			<aux name="Use Cases Flag">
-				<eqn>0</eqn>
+				<eqn>1</eqn>
 			</aux>
 			<aux name="Hospitalisation\nReporting Responsiveness">
 				<eqn>0.1</eqn>
+			</aux>
+			<aux name="N Total">
+				<eqn>SUM(N)</eqn>
+			</aux>
+			<aux name="Per Capita Test">
+				<dimensions>
+					<dim name="Cohort"/>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>C/N[@2]</eqn>
 			</aux>
 		</variables>
 		<views>
@@ -813,7 +823,7 @@ Susceptibility of an age cohort</doc>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="822" page_height="575" isee:page_cols="4" isee:page_rows="3" isee:scroll_x="26" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="822" page_height="575" isee:page_cols="4" isee:page_rows="3" isee:scroll_x="13" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -906,12 +916,12 @@ Susceptibility of an age cohort</doc>
 					<from>U</from>
 					<to>Lambda_No_Behaviour_Loop</to>
 				</connector>
-				<aux x="1478.43" y="543.802" width="24.2734" height="24.2734" name="Attack Rate"/>
+				<aux x="1478.43" y="543.802" width="24.2734" height="24.2734" name="Attack Rate Virus"/>
 				<connector uid="22" angle="117.569">
 					<from>
 						<alias uid="23"/>
 					</from>
-					<to>Attack_Rate</to>
+					<to>Attack_Rate_Virus</to>
 				</connector>
 				<aux background="#942192" label_side="bottom" x="1032.41" y="287.6" width="30.0273" height="30.0273" name="Reporting Fraction"/>
 				<aux x="1008.38" y="197.396" width="24.0273" height="24.0273" name="Incidence"/>
@@ -963,7 +973,7 @@ Susceptibility of an age cohort</doc>
 				</connector>
 				<connector uid="51" angle="244.651">
 					<from>R</from>
-					<to>Attack_Rate</to>
+					<to>Attack_Rate_Virus</to>
 				</connector>
 				<aux background="white" x="1378.7" y="586.12" width="26.4922" height="26.4922" name="Hospitalisation Rates"/>
 				<stock label_side="center" x="1474.55" y="730.41" width="68.9063" height="43.7578" name="RH"/>
@@ -995,7 +1005,7 @@ Susceptibility of an age cohort</doc>
 				</flow>
 				<connector uid="56" angle="126.07">
 					<from>RH</from>
-					<to>Attack_Rate</to>
+					<to>Attack_Rate_Virus</to>
 				</connector>
 				<connector uid="57" angle="279.077">
 					<from>I</from>
@@ -1009,16 +1019,16 @@ Susceptibility of an age cohort</doc>
 					<from>ID</from>
 					<to>RRH</to>
 				</connector>
-				<aux background="#FF2600" x="1509.53" y="660.61" width="37.4804" height="37.4804" name="PAYOFF"/>
+				<aux background="#FF2600" x="1509.53" y="660.61" width="37.4804" height="37.4804" name="H Attack Rate"/>
 				<connector uid="60" angle="291.074">
 					<from>
 						<alias uid="23"/>
 					</from>
-					<to>PAYOFF</to>
+					<to>H_Attack_Rate</to>
 				</connector>
 				<connector uid="61" angle="63.7964">
 					<from>RH</from>
-					<to>PAYOFF</to>
+					<to>H_Attack_Rate</to>
 				</connector>
 				<stock label_side="center" x="303.055" y="201.292" width="68.3438" height="46.3125" name="Vaccines in\nProduction"/>
 				<stock label_side="center" x="307.905" y="369.44" width="62.25" height="45.4023" name="Vaccines in\nStorage 1"/>
@@ -1299,7 +1309,7 @@ Susceptibility of an age cohort</doc>
 					<table orientation="horizontal" isee:start_time="200" isee:stop_time="200" interval="1" report_balances="beginning" report_flows="instantaneous" width="773.773" height="462.813" comparative="true" isee:export_name="SENSITIVITY" isee:mark_for_export="true" isee:comparative_group_by_run="true" title="SENS OUTPUTS">
 						<item type="time"/>
 						<item>
-							<entity name="PAYOFF"/>
+							<entity name="H_Attack_Rate"/>
 						</item>
 						<item>
 							<entity name="Net_Population_Coverage"/>
@@ -1352,10 +1362,10 @@ Susceptibility of an age cohort</doc>
 					<from>Reporting_Fraction</from>
 					<to>Incidence</to>
 				</connector>
-				<stacked_container uid="190" x="1062.44" y="452.548" width="555.504" height="355.87" minimized="true">
+				<stacked_container uid="190" x="83.1939" y="300.638" width="555.504" height="355.87" minimized="true">
 					<graph legend_position="none" width="555.504" height="355.87" comparative="true" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
-							<entity name="PAYOFF"/>
+							<entity name="H_Attack_Rate"/>
 						</plot>
 					</graph>
 				</stacked_container>
@@ -1458,10 +1468,114 @@ Susceptibility of an age cohort</doc>
 				<stacked_container uid="225" x="128.348" y="202.548" width="471.239" height="257.847" minimized="true">
 					<graph legend_position="none" width="471.239" height="257.847" comparative="true" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" title="Hospitalisation Rate" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
-							<entity name="PAYOFF"/>
+							<entity name="H_Attack_Rate"/>
 						</plot>
 					</graph>
 				</stacked_container>
+				<stacked_container uid="226" x="372.846" y="160.209" width="965.118" height="580.061" minimized="true">
+					<table interval="1" report_balances="beginning" report_flows="instantaneous" width="965.118" height="580.061" title="S STOCKS">
+						<item type="time"/>
+						<item>
+							<format precision="0.001" scale_by="1"/>
+							<entity name="S[*]"/>
+						</item>
+						<item>
+							<entity name="E[*]"/>
+						</item>
+						<item>
+							<format precision="0.0001" scale_by="1"/>
+							<entity name="I[*]"/>
+						</item>
+						<item>
+							<format precision="0.0001" scale_by="1"/>
+							<entity name="R[*]"/>
+						</item>
+						<item>
+							<entity name="RH[*]"/>
+						</item>
+						<item>
+							<format precision="0.001" scale_by="1"/>
+							<entity name="N_Total"/>
+						</item>
+					</table>
+				</stacked_container>
+				<stacked_container uid="227" x="176.128" y="389.157" width="710.716" height="291.29" minimized="true" name="LAMBDA">
+					<table interval="DT" report_balances="beginning" report_flows="instantaneous" width="710.716" height="291.29" title="LAMBDA">
+						<item type="time"/>
+						<item>
+							<format precision="full" scale_by="1"/>
+							<entity name="Lambda[*]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<stacked_container uid="228" x="47.8741" y="606.518" width="922.004" height="311.705" minimized="true" name="LAMBDA BASE">
+					<table interval="DT" report_balances="beginning" report_flows="instantaneous" width="922.004" height="311.705" title="LAMBDA BASE">
+						<item type="time"/>
+						<item>
+							<format precision="max" scale_by="1"/>
+							<entity name="Lambda_No_Behaviour_Loop[*]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<stacked_container uid="229" x="47.8741" y="493.947" width="799.531" height="343.162" minimized="true">
+					<table interval="DT" report_balances="beginning" report_flows="instantaneous" width="799.531" height="343.162" title="R STOCKS">
+						<item type="time"/>
+						<item>
+							<format precision="0.001" scale_by="1"/>
+							<entity name="S[*]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<aux x="1151.13" y="927.082" name="N Total"/>
+				<connector uid="230" angle="294.802">
+					<from>N</from>
+					<to>N_Total</to>
+				</connector>
+				<stacked_container uid="231" x="78.9813" y="393.238" width="696.379" height="486.511" minimized="true" name="IR">
+					<table interval="DT" report_balances="beginning" report_flows="instantaneous" width="696.379" height="486.511" title="IR">
+						<item type="time"/>
+						<item>
+							<format precision="full" scale_by="1"/>
+							<entity name="IR[*]"/>
+						</item>
+						<item>
+							<format precision="full" scale_by="1"/>
+							<entity name="ER[*]"/>
+						</item>
+						<item>
+							<format precision="full" scale_by="1"/>
+							<entity name="RR[*]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<stacked_container uid="232" x="548.569" y="155.745" width="589.169" height="582.505">
+					<graph width="589.169" height="582.505" type="time_series" show_grid="true" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="9" num_y_grid_lines="5" num_x_labels="9" num_y_labels="5" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name='Lambda["A00-04"]'/>
+						</plot>
+						<plot color="red" pen_style="dot_dashed" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
+							<entity name='Lambda["A65+"]'/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<stacked_container uid="233" x="902.68" y="361.809" minimized="true">
+					<table interval="DT" report_balances="beginning" report_flows="instantaneous" width="350" height="250">
+						<item type="time"/>
+						<item>
+							<format precision="full" scale_by="1"/>
+							<entity name="Possible_Behavioural_Effect_of_Signal_on_Contacts[*]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<aux x="1278.51" y="963.27" name="Per Capita Test"/>
+				<connector uid="235" angle="303.137">
+					<from>C</from>
+					<to>Per_Capita_Test</to>
+				</connector>
+				<connector uid="236" angle="338.738">
+					<from>N</from>
+					<to>Per_Capita_Test</to>
+				</connector>
 				<alias font_style="italic" uid="23" x="1524.73" y="585.362" width="23.0039" height="23.0039">
 					<of>N</of>
 				</alias>
