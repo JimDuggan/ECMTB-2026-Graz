@@ -33,12 +33,12 @@ rf_tuned <- rf_wkfl %>%
 
 # predict for training set and test set
 predict_tr <- sim_train %>%
-  select(PAYOFF) %>%
+  select(HAttackRate) %>%
   bind_cols(predict(rf_tuned,sim_train)) %>%
   mutate(DS=as_factor("Training"))
 
 predict_ts <- sim_test %>%
-  select(PAYOFF) %>%
+  select(HAttackRate) %>%
   bind_cols(predict(rf_tuned,sim_test)) %>%
   mutate(DS=as_factor("Test"))
 
@@ -47,8 +47,8 @@ all_data <- predict_tr %>%
   bind_rows(predict_ts)
 
 # Display actual vs predicted
-ggplot(all_data,aes(y=PAYOFF,x=.pred,colour=DS))+geom_point()+
+ggplot(all_data,aes(y=HAttackRate,x=.pred,colour=DS))+geom_point()+
   geom_abline(slope=1,intercept=0)+
   expand_limits(x = 0, y = 0)+
-  xlab("Actual")+ylab("Predicted")
+  xlab("Compartmental Model Output")+ylab("Predicted Compartmental Model Output")
 

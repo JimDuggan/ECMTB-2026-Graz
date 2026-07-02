@@ -8,7 +8,7 @@
 		<product version="4.3.1" isee:build_number="3962" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
-		<status verified="true" mixed="false" trusted="true" tampered="false" uses="false" analyzed="false" log_truncated="false" timestamp="1782909319" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="false" want_log="false" sampling="1" signature="XVEEsHes2MLGMq2lsm+K5gJF5l8mrYZsbyOtgaRAjvRU1ppUETzfPzK24KGsGymMnLVkr9Lw6nbF8mtScq9SCQ=="/>
+		<status verified="true" mixed="false" trusted="true" tampered="false" uses="false" analyzed="false" log_truncated="false" timestamp="1782946580" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="false" want_log="false" sampling="1" signature="JQl/1R3EPRNX3Z184xWPXUmi5+GibCkl61h0TjRFGjVuNNluqem2tcduuB7a1rT0upMWcFcMzBZl3aNSW6mWDw=="/>
 	</ai_information>
 	<sim_specs isee:sim_duration="0" isee:run_prefix="Run" isee:simulation_delay="0" isee:restore_on_start="false" method="Euler" time_units="Months" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="true" isee:loop_scores="true" isee:loop_exhaustive_allowed="1000">
 		<start>1</start>
@@ -76,7 +76,7 @@
 					<dim name="Age"/>
 					<dim name="Age"/>
 				</dimensions>
-				<eqn>C/N[Age]</eqn>
+				<eqn>C/N[@2]</eqn>
 			</aux>
 		</variables>
 		<views>

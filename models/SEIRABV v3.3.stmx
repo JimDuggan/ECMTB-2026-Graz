@@ -1,0 +1,1595 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+	<header>
+		<smile version="1.0" namespace="std, isee" uses_arrays="2"/>
+		<name>SEIRABV v3.3</name>
+		<uuid>ff4bf241-7c32-4926-9313-1d3cebccaf8f</uuid>
+		<vendor>isee systems, inc.</vendor>
+		<product version="4.3" isee:build_number="3952" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+	</header>
+	<ai_information>
+		<status verified="true" mixed="false" trusted="true" tampered="false" uses="false" analyzed="false" log_truncated="false" timestamp="1782991687" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="false" want_log="false" sampling="1" signature="ay/k2GIuKVH1MYIFPcU4AdDYg4+Nwj2qd0bM4NgZCqZxtQnUsJf49wZSVaFLIF4Atv+LHkJaRPLyrURyD6EHBQ=="/>
+	</ai_information>
+	<sim_specs isee:sim_duration="0" isee:run_prefix="Run" isee:simulation_delay="0" isee:restore_on_start="false" method="Euler" time_units="Days" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="true" isee:loop_scores="true" isee:loop_exhaustive_allowed="1000">
+		<start>0</start>
+		<stop>200</stop>
+		<dt reciprocal="true">8</dt>
+	</sim_specs>
+	<dimensions>
+		<dim name="Cohort">
+			<elem name='"A00-04"'/>
+			<elem name='"A05-14"'/>
+			<elem name='"A15-29"'/>
+			<elem name='"A30-44"'/>
+			<elem name='"A45-64"'/>
+			<elem name='"A65+"'/>
+		</dim>
+	</dimensions>
+	<isee:prefs saved_runs="5" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+		<isee:tag_styles>
+			<isee:tag_style tag="Interface"/>
+			<isee:tag_style tag="Output"/>
+			<isee:tag_style tag="Parameter"/>
+			<isee:tag_style tag="Policy"/>
+		</isee:tag_styles>
+	</isee:prefs>
+	<isee:multiplayer_settings include_chat="true" allow_observers="false" advance_time_increment="1" max_advance_time_in_ms="0" model_stops_when_players_drop="false" observer_start_page="home_page" enabled="false"/>
+	<isee:time_formats default_format="Builtin">
+		<isee:time_format name="Builtin" type="adaptive"/>
+	</isee:time_formats>
+	<isee:number_format_extenders/>
+	<default_format/>
+	<data>
+		<export frequency="on_demand" orientation="horizontal" resource="r../SensitivityRunCSV.csv" precomputed="false" isee:format="numbers">
+			<table name="SENSITIVITY" use_settings="true"/>
+		</export>
+	</data>
+	<isee:sensi_specs_list active_index="0">
+		<isee:sensi_specs name="Sensitivity Sweep" method="latin_hypercube" runs="2000">
+			<isee:variable type="uniform" min="0.2" max="0.8" seed="12345" name="Net_Population_Coverage" num_samples="5"/>
+			<isee:variable type="uniform" min="0.01" max="0.05" name="Production_Setup_Responsiveness" num_samples="5"/>
+			<isee:variable type="uniform" min="0.01" max="0.05" name="Production_Delay_Fraction" num_samples="5"/>
+			<isee:variable type="uniform" min="0.01" max="0.05" name="Distribution_Delay_Fraction" num_samples="5"/>
+			<isee:variable type="uniform" min="0" max="1" name="Reporting_Fraction" num_samples="5"/>
+			<isee:variable type="uniform" min="0.1" max="1" name="Case_Reporting_Responsiveness" num_samples="5"/>
+			<isee:variable type="uniform" min="0.1" max="1" name="Hospitalisation_Reporting_Responsiveness" num_samples="5"/>
+			<isee:variable type="adhoc" name='"Vaccinate_00-14"'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='"Vaccinate_15-44"'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='"Vaccinate_45-65P"'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='"Mobility_Reduction_00-14"'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='"Mobility_Reduction_15-44"'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='"Mobility_Reduction_45-65P"'>0,1</isee:variable>
+			<isee:variable type="adhoc" name="Use_Cases_Flag">0,1</isee:variable>
+		</isee:sensi_specs>
+	</isee:sensi_specs_list>
+	<isee:optimizer_specs_list active_index="0">
+		<isee:optimizer_specs name="Optimization" method="Powell" use_additional_starts_file="false" additional_starts="0" report_interval="1" confidence_range="0"/>
+	</isee:optimizer_specs_list>
+	<isee:payoff_specs_list>
+		<isee:payoff_specs name="Payoff"/>
+	</isee:payoff_specs_list>
+	<model_units>
+		<unit name="Dimensionless">
+			<eqn>1</eqn>
+			<alias>dmnl</alias>
+			<alias>unitless</alias>
+			<alias>fraction</alias>
+		</unit>
+		<unit name="People">
+			<eqn/>
+			<alias>person</alias>
+			<alias>persons</alias>
+		</unit>
+		<unit name="Days">
+			<eqn/>
+			<alias>day</alias>
+		</unit>
+	</model_units>
+	<model>
+		<variables>
+			<stock name="S">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>N-1</eqn>
+				<outflow>IR</outflow>
+				<outflow>VR</outflow>
+				<units>People</units>
+			</stock>
+			<aux name="N">
+				<doc>NL Population 2026 scaled by 20</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<element subscript='"A00-04"'>
+					<eqn>42600</eqn>
+				</element>
+				<element subscript='"A05-14"'>
+					<eqn>91350</eqn>
+				</element>
+				<element subscript='"A15-29"'>
+					<eqn>182200</eqn>
+				</element>
+				<element subscript='"A30-44"'>
+					<eqn>163300</eqn>
+				</element>
+				<element subscript='"A45-64"'>
+					<eqn>235600</eqn>
+				</element>
+				<element subscript='"A65+"'>
+					<eqn>191700</eqn>
+				</element>
+				<units>People</units>
+			</aux>
+			<stock name="E">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>0</eqn>
+				<inflow>IR</inflow>
+				<outflow>ER</outflow>
+				<units>People</units>
+			</stock>
+			<flow name="IR">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>S*Lambda</eqn>
+				<non_negative/>
+				<units>People/Days</units>
+			</flow>
+			<aux name="U">
+				<doc>${Parameter}
+Susceptibility of an age cohort</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<element subscript='"A00-04"'>
+					<eqn>Susceptibility_Multiplier*&quot;U_00-04&quot;</eqn>
+				</element>
+				<element subscript='"A05-14"'>
+					<eqn>Susceptibility_Multiplier*&quot;U_05-14&quot;</eqn>
+				</element>
+				<element subscript='"A15-29"'>
+					<eqn>Susceptibility_Multiplier*&quot;U_15-29&quot;</eqn>
+				</element>
+				<element subscript='"A30-44"'>
+					<eqn>Susceptibility_Multiplier*&quot;U_30-44&quot;</eqn>
+				</element>
+				<element subscript='"A45-64"'>
+					<eqn>Susceptibility_Multiplier*&quot;U_45-64&quot;</eqn>
+				</element>
+				<element subscript='"A65+"'>
+					<eqn>Susceptibility_Multiplier*U_65P</eqn>
+				</element>
+				<units>Dimensionless</units>
+			</aux>
+			<stock name="I">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>1</eqn>
+				<inflow>ER</inflow>
+				<outflow>RR</outflow>
+				<outflow>RRH</outflow>
+				<units>People</units>
+			</stock>
+			<flow name="ER">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>E/ED</eqn>
+				<non_negative/>
+				<units>People/Days</units>
+			</flow>
+			<aux name="ED">
+				<doc>Recovery delays</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>2</eqn>
+				<units>Days</units>
+			</aux>
+			<aux name="C">
+				<doc>NL Contact patterns, based on Polymod</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+					<dim name="Cohort"/>
+				</dimensions>
+				<element subscript='"A00-04", "A00-04"'>
+					<eqn>3.7188</eqn>
+				</element>
+				<element subscript='"A00-04", "A05-14"'>
+					<eqn>2.3128</eqn>
+				</element>
+				<element subscript='"A00-04", "A15-29"'>
+					<eqn>1.0762</eqn>
+				</element>
+				<element subscript='"A00-04", "A30-44"'>
+					<eqn>4.3065</eqn>
+				</element>
+				<element subscript='"A00-04", "A45-64"'>
+					<eqn>1.2111</eqn>
+				</element>
+				<element subscript='"A00-04", "A65+"'>
+					<eqn>0.3342</eqn>
+				</element>
+				<element subscript='"A05-14", "A00-04"'>
+					<eqn>1.0786</eqn>
+				</element>
+				<element subscript='"A05-14", "A05-14"'>
+					<eqn>12.6809</eqn>
+				</element>
+				<element subscript='"A05-14", "A15-29"'>
+					<eqn>2.0301</eqn>
+				</element>
+				<element subscript='"A05-14", "A30-44"'>
+					<eqn>3.7771</eqn>
+				</element>
+				<element subscript='"A05-14", "A45-64"'>
+					<eqn>1.7636</eqn>
+				</element>
+				<element subscript='"A05-14", "A65+"'>
+					<eqn>0.6416</eqn>
+				</element>
+				<element subscript='"A15-29", "A00-04"'>
+					<eqn>0.2516</eqn>
+				</element>
+				<element subscript='"A15-29", "A05-14"'>
+					<eqn>1.0178</eqn>
+				</element>
+				<element subscript='"A15-29", "A15-29"'>
+					<eqn>1.0178</eqn>
+				</element>
+				<element subscript='"A15-29", "A30-44"'>
+					<eqn>2.8280</eqn>
+				</element>
+				<element subscript='"A15-29", "A45-64"'>
+					<eqn>2.8068</eqn>
+				</element>
+				<element subscript='"A15-29", "A65+"'>
+					<eqn>0.6041</eqn>
+				</element>
+				<element subscript='"A30-44", "A00-04"'>
+					<eqn>1.1234</eqn>
+				</element>
+				<element subscript='"A30-44", "A05-14"'>
+					<eqn>2.21129</eqn>
+				</element>
+				<element subscript='"A30-44", "A15-29"'>
+					<eqn>3.1553</eqn>
+				</element>
+				<element subscript='"A30-44", "A30-44"'>
+					<eqn>7.4643</eqn>
+				</element>
+				<element subscript='"A30-44", "A45-64"'>
+					<eqn>4.3252</eqn>
+				</element>
+				<element subscript='"A30-44", "A65+"'>
+					<eqn>1.3626</eqn>
+				</element>
+				<element subscript='"A45-64", "A00-04"'>
+					<eqn>0.2190</eqn>
+				</element>
+				<element subscript='"A45-64", "A05-14"'>
+					<eqn>0.6838</eqn>
+				</element>
+				<element subscript='"A45-64", "A15-29"'>
+					<eqn>2.1706</eqn>
+				</element>
+				<element subscript='"A45-64", "A30-44"'>
+					<eqn>2.9979</eqn>
+				</element>
+				<element subscript='"A45-64", "A45-64"'>
+					<eqn>4.8966</eqn>
+				</element>
+				<element subscript='"A45-64", "A65+"'>
+					<eqn>1.5060</eqn>
+				</element>
+				<element subscript='"A65+", "A00-04"'>
+					<eqn>0.0743</eqn>
+				</element>
+				<element subscript='"A65+", "A05-14"'>
+					<eqn>0.3057</eqn>
+				</element>
+				<element subscript='"A65+", "A15-29"'>
+					<eqn>0.5741</eqn>
+				</element>
+				<element subscript='"A65+", "A30-44"'>
+					<eqn>1.1607</eqn>
+				</element>
+				<element subscript='"A65+", "A45-64"'>
+					<eqn>1.8509</eqn>
+				</element>
+				<element subscript='"A65+", "A65+"'>
+					<eqn>2.4783</eqn>
+				</element>
+				<units>1/Days</units>
+			</aux>
+			<aux name="Per Capital Contact Matrix">
+				<doc>Per capital contact matrix derived from polymod</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>C/N[@2]</eqn>
+				<units>1/day/People</units>
+			</aux>
+			<aux name="Lambda Internediate">
+				<doc>Need two steps for the matrix multiplication, this is step 1.</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>Per_Capital_Contact_Matrix*I[Cohort]</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="Lambda No Behaviour Loop">
+				<doc>The force of infection. Completes the matrix multiplication. Overall force of infection similar to IEMAG age cohort paper (which was based on Davies et al).</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>U* SUM(Lambda_Internediate[Cohort,*])</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="Attack Rate Virus">
+				<eqn>(SUM(R)+SUM(RH))/SUM(N)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="Reporting Fraction">
+				<eqn>0.7</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="Incidence">
+				<eqn>Total_ER*Reporting_Fraction</eqn>
+				<units>People/Days</units>
+			</aux>
+			<stock name="Reported\nIncidence">
+				<eqn>0</eqn>
+				<inflow>CRI</inflow>
+				<units>People/Days</units>
+			</stock>
+			<flow name="CRI">
+				<eqn>Case_Reporting_Responsiveness*Error</eqn>
+				<units>People/Days/Days</units>
+			</flow>
+			<aux name="Error">
+				<eqn>Incidence-Reported_Incidence</eqn>
+				<units>People/Days</units>
+			</aux>
+			<aux name="Case Reporting Responsiveness">
+				<eqn>0.5</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="Possible Behavioural Effect of Signal\non Contacts">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>1/(1+0.5*Cases_Signal)^PAR_ALPHA</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="PAR ALPHA">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<element subscript='"A00-04"'>
+					<eqn>&quot;ALPHA-00-04&quot;</eqn>
+				</element>
+				<element subscript='"A05-14"'>
+					<eqn>&quot;ALPHA-05-14&quot;</eqn>
+				</element>
+				<element subscript='"A15-29"'>
+					<eqn>&quot;ALPHA-15-29&quot;</eqn>
+				</element>
+				<element subscript='"A30-44"'>
+					<eqn>&quot;ALPHA-30-44&quot;</eqn>
+				</element>
+				<element subscript='"A45-64"'>
+					<eqn>&quot;ALPHA-45-64&quot;</eqn>
+				</element>
+				<element subscript='"A65+"'>
+					<eqn>&quot;ALPHA-65+&quot;</eqn>
+				</element>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="Lambda">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>Behavioural_Impact*Lambda_No_Behaviour_Loop</eqn>
+				<units>1/Days</units>
+			</aux>
+			<stock name="R">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>0</eqn>
+				<inflow>RR</inflow>
+				<units>People</units>
+			</stock>
+			<aux name="ID">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>2</eqn>
+				<units>Days</units>
+			</aux>
+			<aux name="Hospitalisation Rates">
+				<doc>See https://archive.cdc.gov/www_cdc_gov/coronavirus/2019-ncov/covid-data/investigations-discovery/hospitalization-death-by-age.html for reference data</doc>
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>Hospitalisation_Multiplier*Hospitalisations_By_Age</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<stock name="RH">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>0</eqn>
+				<inflow>RRH</inflow>
+				<units>People</units>
+			</stock>
+			<flow name="RR">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>(1-Hospitalisation_Rates)*I/ID</eqn>
+				<non_negative/>
+				<units>People/Days</units>
+			</flow>
+			<flow name="RRH">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>Hospitalisation_Rates*I/ID</eqn>
+				<non_negative/>
+				<units>People/Days</units>
+			</flow>
+			<aux name="H Attack Rate">
+				<eqn>SUM(RH)/SUM(N)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<stock name="Vaccines in\nProduction">
+				<eqn>0</eqn>
+				<inflow>Production_Starts</inflow>
+				<outflow>Completions</outflow>
+				<units>Vaccines</units>
+			</stock>
+			<stock name="Vaccines in\nStorage 1">
+				<eqn>0</eqn>
+				<inflow>Completions</inflow>
+				<outflow>Becoming_Available1</outflow>
+				<units>Vaccines</units>
+			</stock>
+			<stock name="Vaccines in\nStorage 2">
+				<eqn>0</eqn>
+				<inflow>Becoming_Available1</inflow>
+				<outflow>Becoming_Available</outflow>
+				<units>Vaccines</units>
+			</stock>
+			<flow name="Production Starts">
+				<eqn>(Target_Vaccines-Total_Already_Started)*Production_Setup_Responsiveness</eqn>
+				<non_negative/>
+				<units>Vaccines/Days</units>
+			</flow>
+			<stock name="V">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>0</eqn>
+				<inflow>VR</inflow>
+				<units>People</units>
+			</stock>
+			<flow name="VR">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>MIN(Available_Vaccines, Max_Vaccinations)</eqn>
+				<non_negative/>
+				<units>People/Days</units>
+			</flow>
+			<aux name="Target Vaccines">
+				<eqn>Net_Population_Coverage*SUM(N)*Vaccines_Per_Person</eqn>
+				<units>Vaccines</units>
+			</aux>
+			<flow name="Completions">
+				<eqn>Vaccines_in_Production/Production_Delay</eqn>
+				<non_negative/>
+				<units>Vaccines/Days</units>
+			</flow>
+			<stock name="Total\nProduced">
+				<eqn>0</eqn>
+				<inflow>ITP</inflow>
+				<units>Vaccines</units>
+			</stock>
+			<flow name="ITP">
+				<eqn>Completions</eqn>
+				<non_negative/>
+				<units>Vaccines/Days</units>
+			</flow>
+			<aux name="Production Delay">
+				<eqn>1/Production_Delay_Fraction</eqn>
+				<units>Days</units>
+			</aux>
+			<aux name="Production Delay Fraction">
+				<eqn>0.05</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="Total Already Started">
+				<eqn>Vaccines_in_Production+Total_Produced</eqn>
+				<units>Vaccines</units>
+			</aux>
+			<aux name="Production Setup\nResponsiveness">
+				<eqn>0.05</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="Distribution Delay">
+				<eqn>1/Distribution_Delay_Fraction</eqn>
+				<units>Days</units>
+			</aux>
+			<aux name="Distribution Delay\nFraction">
+				<eqn>0.05</eqn>
+				<units>1/Days</units>
+			</aux>
+			<flow name="Becoming Available1">
+				<eqn>Vaccines_in_Storage_1/Distribution_Delay/2</eqn>
+				<non_negative/>
+				<units>Vaccines/Days</units>
+			</flow>
+			<stock name="Vaccines Ready\nfor Use">
+				<eqn>0</eqn>
+				<inflow>Becoming_Available</inflow>
+				<outflow>Vaccines_Dispensed</outflow>
+				<units>Vaccines</units>
+			</stock>
+			<flow name="Becoming Available">
+				<eqn>Vaccines_in_Storage_2/Distribution_Delay/2</eqn>
+				<non_negative/>
+				<units>Vaccines/Days</units>
+			</flow>
+			<aux name="Vaccinate Flag">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<element subscript='"A00-04"'>
+					<eqn>&quot;Vaccinate_00-14&quot;</eqn>
+				</element>
+				<element subscript='"A05-14"'>
+					<eqn>&quot;Vaccinate_00-14&quot;</eqn>
+				</element>
+				<element subscript='"A15-29"'>
+					<eqn>&quot;Vaccinate_15-44&quot;</eqn>
+				</element>
+				<element subscript='"A30-44"'>
+					<eqn>&quot;Vaccinate_15-44&quot;</eqn>
+				</element>
+				<element subscript='"A45-64"'>
+					<eqn>&quot;Vaccinate_45-65P&quot;</eqn>
+				</element>
+				<element subscript='"A65+"'>
+					<eqn>&quot;Vaccinate_45-65P&quot;</eqn>
+				</element>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="Vaccine Proportions Allocated">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>IF Vaccines_Check &gt; 0 THEN Vaccinate_Flag*N/SUM(Vaccinate_Flag*N) ELSE 0</eqn>
+				<isee:delay_aux/>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="Vaccine Rollout Capacity Fraction">
+				<eqn>.10</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="Max Vaccinations">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>S*Vaccine_Rollout_Capacity_Fraction</eqn>
+				<units>People/Days</units>
+			</aux>
+			<stock name="Total\nVaccines\nDispensed">
+				<eqn>0</eqn>
+				<inflow>Vaccines_Dispensed</inflow>
+				<units>Vaccines</units>
+			</stock>
+			<flow name="Vaccines Dispensed">
+				<eqn>SUM(VR)*Vaccines_Per_Person</eqn>
+				<non_negative/>
+				<units>Vaccines/Days</units>
+			</flow>
+			<aux name="Available Vaccines">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>Vaccines_Ready_for_Use*Vaccine_Proportions_Allocated/VTC</eqn>
+				<units>Vaccines/Days</units>
+			</aux>
+			<aux name="Net Population Coverage">
+				<eqn>0.5</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="Vaccines in Stockpile">
+				<eqn>Vaccines_in_Storage_1+Vaccines_in_Storage_2</eqn>
+				<units>Vaccines</units>
+			</aux>
+			<aux name="Vaccinate 45-65P">
+				<eqn>0</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="Vaccinate 15-44">
+				<eqn>0</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="Vaccinate 00-14">
+				<eqn>0</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="Hospitalisation Multiplier">
+				<eqn>1</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="Vaccines Per Person">
+				<eqn>1</eqn>
+				<units>Vaccines/People</units>
+			</aux>
+			<aux name="VTC">
+				<eqn>1</eqn>
+				<units>Days</units>
+			</aux>
+			<aux name="Hospitalisations By Age">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<element subscript='"A00-04"'>
+					<eqn>0.05</eqn>
+				</element>
+				<element subscript='"A05-14"'>
+					<eqn>0.01</eqn>
+				</element>
+				<element subscript='"A15-29"'>
+					<eqn>0.05</eqn>
+				</element>
+				<element subscript='"A30-44"'>
+					<eqn>0.15</eqn>
+				</element>
+				<element subscript='"A45-64"'>
+					<eqn>0.30</eqn>
+				</element>
+				<element subscript='"A65+"'>
+					<eqn>0.50</eqn>
+				</element>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="Vaccines Check">
+				<eqn>SUM(Vaccinate_Flag)</eqn>
+			</aux>
+			<aux name="Behavioural Impact">
+				<dimensions>
+					<dim name="Cohort"/>
+				</dimensions>
+				<element subscript='"A00-04"'>
+					<eqn>IF &quot;Mobility_Reduction_00-14&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A00-04&quot;] ELSE 1</eqn>
+				</element>
+				<element subscript='"A05-14"'>
+					<eqn>IF &quot;Mobility_Reduction_00-14&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A05-14&quot;] ELSE 1</eqn>
+				</element>
+				<element subscript='"A15-29"'>
+					<eqn>IF &quot;Mobility_Reduction_15-44&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A15-29&quot;] ELSE 1</eqn>
+				</element>
+				<element subscript='"A30-44"'>
+					<eqn>IF &quot;Mobility_Reduction_15-44&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A30-44&quot;] ELSE 1</eqn>
+				</element>
+				<element subscript='"A45-64"'>
+					<eqn>IF &quot;Mobility_Reduction_45-65P&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A45-64&quot;] ELSE 1</eqn>
+				</element>
+				<element subscript='"A65+"'>
+					<eqn>IF &quot;Mobility_Reduction_45-65P&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A65+&quot;] ELSE 1</eqn>
+				</element>
+			</aux>
+			<aux name="Mobility Reduction 00-14">
+				<eqn>1</eqn>
+			</aux>
+			<aux name="Mobility Reduction 15-44">
+				<eqn>1</eqn>
+			</aux>
+			<aux name="Mobility Reduction 45-65P">
+				<eqn>1</eqn>
+			</aux>
+			<aux name="ALPHA-00-04">
+				<eqn>0.0403</eqn>
+			</aux>
+			<aux name="ALPHA-05-14">
+				<eqn>0.0403</eqn>
+			</aux>
+			<aux name="ALPHA-15-29">
+				<eqn>0.05</eqn>
+			</aux>
+			<aux name="ALPHA-30-44">
+				<eqn>0.0403</eqn>
+			</aux>
+			<aux name="ALPHA-45-64">
+				<eqn>0.0588845</eqn>
+			</aux>
+			<aux name="ALPHA-65+">
+				<eqn>0.0906</eqn>
+			</aux>
+			<aux name="Total ER">
+				<eqn>SUM(ER)</eqn>
+			</aux>
+			<aux name="Susceptibility Multiplier">
+				<eqn>1</eqn>
+			</aux>
+			<aux name="Cases Signal">
+				<eqn>IF Use_Cases_Flag = 1 THEN Reported_Incidence ELSE Reported_Hospitalisations</eqn>
+			</aux>
+			<aux name="U 00-04">
+				<eqn>0.147</eqn>
+			</aux>
+			<aux name="U 05-14">
+				<eqn>0.0509</eqn>
+			</aux>
+			<aux name="U 15-29">
+				<eqn>0.109</eqn>
+			</aux>
+			<aux name="U 30-44">
+				<eqn>0.0442</eqn>
+			</aux>
+			<aux name="U 45-64">
+				<eqn>0.0693</eqn>
+			</aux>
+			<aux name="U 65P">
+				<eqn>0.191</eqn>
+			</aux>
+			<stock name="Reported\nHospitalisations">
+				<eqn>0</eqn>
+				<inflow>CRH</inflow>
+			</stock>
+			<flow name="CRH">
+				<eqn>Error_RH*Hospitalisation_Reporting_Responsiveness</eqn>
+			</flow>
+			<aux name="Error RH">
+				<eqn>Total_Hospitalisations-Reported_Hospitalisations</eqn>
+			</aux>
+			<aux name="Total\nHospitalisations">
+				<eqn>SUM(RRH)</eqn>
+			</aux>
+			<aux name="Use Cases Flag">
+				<eqn>1</eqn>
+			</aux>
+			<aux name="Hospitalisation\nReporting Responsiveness">
+				<eqn>0.1</eqn>
+			</aux>
+			<aux name="N Total">
+				<eqn>SUM(N)</eqn>
+			</aux>
+			<aux name="Per Capita Test">
+				<dimensions>
+					<dim name="Cohort"/>
+					<dim name="Cohort"/>
+				</dimensions>
+				<eqn>C/N[@2]</eqn>
+			</aux>
+		</variables>
+		<views>
+			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+					<isee:series_styles>
+						<isee:series_style color="blue" thickness="1"/>
+						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF7F00" thickness="1"/>
+						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF007F" thickness="1"/>
+						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#C8C8C8" thickness="1"/>
+					</isee:series_styles>
+				</graph>
+				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
+				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
+				<slider color="#0075FF" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:stacked_container color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:sim_speed_slider color="black" background="white"/>
+				<isee:time_slider color="#E95F74" background="silver"/>
+				<isee:pie_input color="black" background="white" font_size="12pt" legend_position="bottom" isee:transparent="false"/>
+				<knob color="#66CC66" background="#E0E0E0" font_size="12pt" label_side="bottom" wrap_title="true"/>
+				<numeric_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<isee:dropdown_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<switch color="black" background="#E0E0E0" font_size="12pt" label_side="top" wrap_title="true" isee:appearance="switch" isee:on_color="green"/>
+				<options color="black" background="white" appearance="radio-buttons" arrangement="vertical"/>
+				<graphical_input color="black" background="#E0E0E0" font_size="12pt" isee:show_hover_tip="true"/>
+				<group_input color="black" background="#E0E0E0" font_size="12pt"/>
+				<lamp color="black" background="white" font_size="9pt"/>
+				<gauge color="black" background="white" font_size="9pt" needle_color="#F09F72" bar_color="#EEEEEE" bar_progress_color="black" appearance="radial" num_major_ticks="11" num_minor_ticks="1" show_numeric_value="true"/>
+				<isee:spatial_map color="black" background="white" font_size="12pt"/>
+				<isee:animation_object color="black" background="white" font_size="12pt"/>
+				<isee:navigation_widget color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="6" appearance="tabs" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:shape color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid" opacity="1" transparent_background="true" corner_radius="1"/>
+				<isee:selector color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
+				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			</style>
+			<view isee:show_pages="false" background="white" page_width="797" page_height="577" isee:page_cols="4" isee:page_rows="3" isee:scroll_x="14" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="45" height="35"/>
+					</stock>
+					<flow color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</flow>
+					<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="9pt" label_side="bottom"/>
+					<module color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="55" height="45"/>
+					</module>
+					<aux color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</aux>
+					<group color="red" background="white" font_color="red" font_size="9pt"/>
+					<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
+					<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+					<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+					<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+					<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+						<isee:series_styles>
+							<isee:series_style color="blue" thickness="1"/>
+							<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF7F00" thickness="1"/>
+							<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF007F" thickness="1"/>
+							<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#C8C8C8" thickness="1"/>
+						</isee:series_styles>
+					</graph>
+					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				</style>
+				<stock label_side="center" x="735.669" y="571.804" width="72.6172" height="50.4102" name="S"/>
+				<aux x="1123.69" y="842.124" width="23.0039" height="23.0039" name="N"/>
+				<stock label_side="center" x="995.403" y="572.34" width="65.3984" height="54.0508" name="E"/>
+				<flow x="895.844" y="597.009" name="IR">
+					<pts>
+						<pt x="808.286" y="597.009"/>
+						<pt x="995.403" y="597.009"/>
+					</pts>
+				</flow>
+				<connector uid="4" angle="331.48">
+					<from>S</from>
+					<to>IR</to>
+				</connector>
+				<aux x="974.726" y="883.437" width="30.6133" height="30.6133" name="U"/>
+				<stock label_side="center" x="1216.69" y="574.263" width="65.8906" height="50.207" name="I"/>
+				<flow label_side="bottom" x="1132.75" y="599.366" name="ER">
+					<pts>
+						<pt x="1060.8" y="599.366"/>
+						<pt x="1216.69" y="599.366"/>
+					</pts>
+				</flow>
+				<connector uid="5" angle="316.203">
+					<from>E</from>
+					<to>ER</to>
+				</connector>
+				<aux x="1160.13" y="646.625" width="25.2734" height="25.2734" name="ED"/>
+				<connector uid="6" angle="147.59">
+					<from>ED</from>
+					<to>ER</to>
+				</connector>
+				<aux x="1258.87" y="842.095" width="23.0625" height="23.0625" name="C"/>
+				<aux x="1194.4" y="794.337" name="Per Capital Contact Matrix"/>
+				<connector uid="8" angle="107.321">
+					<from>C</from>
+					<to>Per_Capital_Contact_Matrix</to>
+				</connector>
+				<connector uid="11" angle="79.5457">
+					<from>N</from>
+					<to>Per_Capital_Contact_Matrix</to>
+				</connector>
+				<aux x="1036.84" y="759.083" name="Lambda Internediate"/>
+				<connector uid="12" angle="156.463">
+					<from>Per_Capital_Contact_Matrix</from>
+					<to>Lambda_Internediate</to>
+				</connector>
+				<aux x="919.122" y="725.989" name="Lambda No Behaviour Loop"/>
+				<connector uid="14" angle="185.8">
+					<from>Lambda_Internediate</from>
+					<to>Lambda_No_Behaviour_Loop</to>
+				</connector>
+				<connector uid="16" angle="94.5916">
+					<from>U</from>
+					<to>Lambda_No_Behaviour_Loop</to>
+				</connector>
+				<aux x="1478.43" y="543.802" width="24.2734" height="24.2734" name="Attack Rate Virus"/>
+				<connector uid="22" angle="117.569">
+					<from>
+						<alias uid="23"/>
+					</from>
+					<to>Attack_Rate_Virus</to>
+				</connector>
+				<aux background="#942192" label_side="bottom" x="1032.41" y="287.6" width="30.0273" height="30.0273" name="Reporting Fraction"/>
+				<aux x="1008.38" y="197.396" width="24.0273" height="24.0273" name="Incidence"/>
+				<stock label_side="center" x="865.512" y="189.716" width="74.3359" height="57.7695" name="Reported\nIncidence"/>
+				<flow x="902.68" y="136.259" name="CRI">
+					<pts>
+						<pt x="902.68" y="73.8019"/>
+						<pt x="902.68" y="189.716"/>
+					</pts>
+				</flow>
+				<aux x="984.469" y="144.845" name="Error"/>
+				<connector uid="34" angle="76.4534">
+					<from>Incidence</from>
+					<to>Error</to>
+				</connector>
+				<connector uid="36" angle="147.16">
+					<from>Error</from>
+					<to>CRI</to>
+				</connector>
+				<aux background="#942192" x="1014.33" y="72.0624" width="28.9101" height="28.9101" name="Case Reporting Responsiveness"/>
+				<connector uid="37" angle="164.359">
+					<from>Case_Reporting_Responsiveness</from>
+					<to>CRI</to>
+				</connector>
+				<connector uid="38" angle="12.6591">
+					<from>Reported_Incidence</from>
+					<to>Error</to>
+				</connector>
+				<aux x="749.58" y="334.55" width="37.2149" height="37.2149" name="Possible Behavioural Effect of Signal\non Contacts"/>
+				<aux background="white" x="808.286" y="430.077" width="33.8398" height="33.8398" name="PAR ALPHA"/>
+				<connector uid="39" angle="151.031">
+					<from>PAR_ALPHA</from>
+					<to>Possible_Behavioural_Effect_of_Signal_on_Contacts</to>
+				</connector>
+				<aux x="826.927" y="664.625" width="20.7148" height="20.7148" name="Lambda"/>
+				<connector uid="42" angle="189.774">
+					<from>Lambda_No_Behaviour_Loop</from>
+					<to>Lambda</to>
+				</connector>
+				<connector uid="44" angle="17.9722">
+					<from>Lambda</from>
+					<to>IR</to>
+				</connector>
+				<stock label_side="center" x="1475.77" y="438.279" width="66.457" height="47.375" name="R"/>
+				<aux x="1299.96" y="587.434" width="23.8633" height="23.8633" name="ID"/>
+				<connector uid="50" angle="242.411">
+					<from>I</from>
+					<to>Lambda_Internediate</to>
+				</connector>
+				<connector uid="51" angle="244.651">
+					<from>R</from>
+					<to>Attack_Rate_Virus</to>
+				</connector>
+				<aux background="white" x="1378.7" y="586.12" width="26.4922" height="26.4922" name="Hospitalisation Rates"/>
+				<stock label_side="center" x="1474.55" y="730.41" width="68.9063" height="43.7578" name="RH"/>
+				<flow x="1354.37" y="469.595" name="RR">
+					<pts>
+						<pt x="1244.97" y="574.263"/>
+						<pt x="1244.97" y="469.595"/>
+						<pt x="1475.77" y="469.595"/>
+					</pts>
+				</flow>
+				<connector uid="53" angle="78.8352">
+					<from>I</from>
+					<to>RR</to>
+				</connector>
+				<connector uid="54" angle="48.974">
+					<from>ID</from>
+					<to>RR</to>
+				</connector>
+				<connector uid="55" angle="129.867">
+					<from>Hospitalisation_Rates</from>
+					<to>RR</to>
+				</connector>
+				<flow x="1354.88" y="743.988" name="RRH">
+					<pts>
+						<pt x="1247.2" y="624.47"/>
+						<pt x="1247.2" y="743.988"/>
+						<pt x="1474.55" y="743.988"/>
+					</pts>
+				</flow>
+				<connector uid="56" angle="126.07">
+					<from>RH</from>
+					<to>Attack_Rate_Virus</to>
+				</connector>
+				<connector uid="57" angle="279.077">
+					<from>I</from>
+					<to>RRH</to>
+				</connector>
+				<connector uid="58" angle="240.555">
+					<from>Hospitalisation_Rates</from>
+					<to>RRH</to>
+				</connector>
+				<connector uid="59" angle="331.971">
+					<from>ID</from>
+					<to>RRH</to>
+				</connector>
+				<aux background="#FF2600" x="1509.53" y="660.61" width="37.4804" height="37.4804" name="H Attack Rate"/>
+				<connector uid="60" angle="291.074">
+					<from>
+						<alias uid="23"/>
+					</from>
+					<to>H_Attack_Rate</to>
+				</connector>
+				<connector uid="61" angle="63.7964">
+					<from>RH</from>
+					<to>H_Attack_Rate</to>
+				</connector>
+				<stock label_side="center" x="303.055" y="201.292" width="68.3438" height="46.3125" name="Vaccines in\nProduction"/>
+				<stock label_side="center" x="307.905" y="369.44" width="62.25" height="45.4023" name="Vaccines in\nStorage 1"/>
+				<stock label_side="center" x="301.608" y="535.947" width="71.2383" height="52.0625" name="Vaccines in\nStorage 2"/>
+				<flow x="337.227" y="154.666" name="Production Starts">
+					<pts>
+						<pt x="337.227" y="108.04"/>
+						<pt x="337.227" y="201.292"/>
+					</pts>
+				</flow>
+				<stock label_side="center" x="503.836" y="574.933" width="69.9297" height="44.1523" name="V"/>
+				<flow x="660.717" y="597.009" name="VR">
+					<pts>
+						<pt x="735.669" y="597.009"/>
+						<pt x="573.766" y="597.009"/>
+					</pts>
+				</flow>
+				<aux x="445.692" y="100.753" width="22.1719" height="22.1719" name="Target Vaccines"/>
+				<flow x="337.227" y="302.522" name="Completions">
+					<pts>
+						<pt x="337.227" y="247.605"/>
+						<pt x="337.227" y="369.44"/>
+					</pts>
+				</flow>
+				<stock label_side="center" x="556.922" y="205.47" width="58.9961" height="50.418" name="Total\nProduced"/>
+				<flow x="582.938" y="291.638" name="ITP">
+					<pts>
+						<pt x="582.938" y="327.388"/>
+						<pt x="582.938" y="255.888"/>
+					</pts>
+				</flow>
+				<connector uid="64" angle="340.235">
+					<from>Completions</from>
+					<to>ITP</to>
+				</connector>
+				<connector uid="65" angle="139.954">
+					<from>
+						<alias uid="66"/>
+					</from>
+					<to>Target_Vaccines</to>
+				</connector>
+				<aux x="279.173" y="276.934" name="Production Delay"/>
+				<aux background="#942192" x="245.985" y="338.596" width="30.8438" height="30.8438" name="Production Delay Fraction"/>
+				<connector uid="69" angle="77.0217">
+					<from>Production_Delay_Fraction</from>
+					<to>Production_Delay</to>
+				</connector>
+				<connector uid="70" angle="312.334">
+					<from>Production_Delay</from>
+					<to>Completions</to>
+				</connector>
+				<aux x="471.665" y="222.091" name="Total Already Started"/>
+				<connector uid="71" angle="343.975">
+					<from>Vaccines_in_Production</from>
+					<to>Total_Already_Started</to>
+				</connector>
+				<connector uid="72" angle="191.626">
+					<from>Total_Produced</from>
+					<to>Total_Already_Started</to>
+				</connector>
+				<aux background="#942192" x="237.558" y="105.394" width="26.2695" height="26.2695" name="Production Setup\nResponsiveness"/>
+				<connector uid="73" angle="337.334">
+					<from>Production_Setup_Responsiveness</from>
+					<to>Production_Starts</to>
+				</connector>
+				<connector uid="74" angle="136.975">
+					<from>Total_Already_Started</from>
+					<to>Production_Starts</to>
+				</connector>
+				<connector uid="75" angle="180.432">
+					<from>Target_Vaccines</from>
+					<to>Production_Starts</to>
+				</connector>
+				<aux x="236.985" y="526.947" name="Distribution Delay"/>
+				<aux background="#942192" label_side="bottom" x="239.253" y="432.109" width="22.8789" height="22.8789" name="Distribution Delay\nFraction"/>
+				<connector uid="77" angle="260.666">
+					<from>Distribution_Delay_Fraction</from>
+					<to>Distribution_Delay</to>
+				</connector>
+				<flow x="337.227" y="469.395" name="Becoming Available1">
+					<pts>
+						<pt x="337.227" y="414.842"/>
+						<pt x="337.227" y="535.947"/>
+					</pts>
+				</flow>
+				<connector uid="79" angle="44.3835">
+					<from>Distribution_Delay</from>
+					<to>Becoming_Available1</to>
+				</connector>
+				<connector uid="80" angle="300.465">
+					<from>Vaccines_in_Storage_1</from>
+					<to>Becoming_Available1</to>
+				</connector>
+				<stock label_side="center" x="296.334" y="723.345" width="82.6133" height="57.8906" name="Vaccines Ready\nfor Use"/>
+				<flow x="337.227" y="649.677" name="Becoming Available">
+					<pts>
+						<pt x="337.227" y="588.01"/>
+						<pt x="337.227" y="723.345"/>
+					</pts>
+				</flow>
+				<connector uid="82" angle="264.235">
+					<from>Distribution_Delay</from>
+					<to>Becoming_Available</to>
+				</connector>
+				<connector uid="83" angle="306.094">
+					<from>Vaccines_in_Storage_2</from>
+					<to>Becoming_Available</to>
+				</connector>
+				<aux background="white" x="496.347" y="774.168" width="25.0586" height="25.0586" name="Vaccinate Flag"/>
+				<aux label_side="bottom" x="599.587" y="762.56" width="22.7773" height="22.7773" name="Vaccine Proportions Allocated"/>
+				<connector uid="91" angle="28.5475">
+					<from>Vaccinate_Flag</from>
+					<to>Vaccine_Proportions_Allocated</to>
+				</connector>
+				<connector uid="92" angle="95.7018">
+					<from>
+						<alias uid="90"/>
+					</from>
+					<to>Vaccine_Proportions_Allocated</to>
+				</connector>
+				<aux background="white" x="747.437" y="720.774" width="24.9414" height="24.9414" name="Vaccine Rollout Capacity Fraction"/>
+				<aux x="683.389" y="685.34" width="24.7266" height="24.7266" name="Max Vaccinations"/>
+				<connector uid="93" angle="250.164">
+					<from>S</from>
+					<to>Max_Vaccinations</to>
+				</connector>
+				<connector uid="94" angle="168.242">
+					<from>Vaccine_Rollout_Capacity_Fraction</from>
+					<to>Max_Vaccinations</to>
+				</connector>
+				<stock label_side="center" x="294.291" y="922.982" width="85.8711" height="59.2383" name="Total\nVaccines\nDispensed"/>
+				<flow x="337.641" y="846.109" name="Vaccines Dispensed">
+					<pts>
+						<pt x="337.641" y="781.236"/>
+						<pt x="337.641" y="922.982"/>
+					</pts>
+				</flow>
+				<connector uid="95" angle="203.474">
+					<from>VR</from>
+					<to>Vaccines_Dispensed</to>
+				</connector>
+				<aux x="573.612" y="687.61" name="Available Vaccines"/>
+				<connector uid="96" angle="22.5826">
+					<from>Vaccines_Ready_for_Use</from>
+					<to>Available_Vaccines</to>
+				</connector>
+				<connector uid="97" angle="82.8463">
+					<from>Vaccine_Proportions_Allocated</from>
+					<to>Available_Vaccines</to>
+				</connector>
+				<connector uid="104" angle="19.825">
+					<from>Available_Vaccines</from>
+					<to>VR</to>
+				</connector>
+				<connector uid="105" angle="126.697">
+					<from>Max_Vaccinations</from>
+					<to>VR</to>
+				</connector>
+				<aux background="#942192" x="398.276" y="40.8788" width="31.1836" height="31.1836" name="Net Population Coverage"/>
+				<connector uid="106" angle="321.568">
+					<from>Net_Population_Coverage</from>
+					<to>Target_Vaccines</to>
+				</connector>
+				<aux x="432.473" y="487.372" name="Vaccines in Stockpile"/>
+				<connector uid="108" angle="345.985">
+					<from>Vaccines_in_Storage_1</from>
+					<to>Vaccines_in_Stockpile</to>
+				</connector>
+				<connector uid="109" angle="13.9259">
+					<from>Vaccines_in_Storage_2</from>
+					<to>Vaccines_in_Stockpile</to>
+				</connector>
+				<aux background="#00FDFF" x="560.295" y="855.109" width="31.6426" height="31.6426" name="Vaccinate 45-65P"/>
+				<connector uid="102" angle="113.265">
+					<from>&quot;Vaccinate_45-65P&quot;</from>
+					<to>Vaccinate_Flag</to>
+				</connector>
+				<aux background="#00FDFF" x="462.4" y="865.128" width="27.2334" height="27.2334" name="Vaccinate 15-44"/>
+				<connector uid="100" angle="48.6159">
+					<from>&quot;Vaccinate_15-44&quot;</from>
+					<to>Vaccinate_Flag</to>
+				</connector>
+				<aux background="#00FDFF" x="412.72" y="799.227" width="27.6094" height="27.6094" name="Vaccinate 00-14"/>
+				<connector uid="98" angle="30.7853">
+					<from>&quot;Vaccinate_00-14&quot;</from>
+					<to>Vaccinate_Flag</to>
+				</connector>
+				<aux background="#942192" label_side="bottom" x="1421.5" y="660.381" width="29.2026" height="29.2026" name="Hospitalisation Multiplier"/>
+				<connector uid="124" angle="136.817">
+					<from>Hospitalisation_Multiplier</from>
+					<to>Hospitalisation_Rates</to>
+				</connector>
+				<aux x="573.612" y="91.9657" name="Vaccines Per Person"/>
+				<connector uid="128" angle="156.023">
+					<from>Vaccines_Per_Person</from>
+					<to>Target_Vaccines</to>
+				</connector>
+				<connector uid="129" angle="32.5097">
+					<from>
+						<alias uid="130"/>
+					</from>
+					<to>Vaccines_Dispensed</to>
+				</connector>
+				<aux x="487.348" y="651.61" name="VTC"/>
+				<connector uid="131" angle="355.385">
+					<from>VTC</from>
+					<to>Available_Vaccines</to>
+				</connector>
+				<aux x="1423.87" y="526.947" name="Hospitalisations By Age"/>
+				<connector uid="133" angle="246.209">
+					<from>Hospitalisations_By_Age</from>
+					<to>Hospitalisation_Rates</to>
+				</connector>
+				<aux x="494.836" y="725.989" name="Vaccines Check"/>
+				<connector uid="144" angle="89.1694">
+					<from>Vaccinate_Flag</from>
+					<to>Vaccines_Check</to>
+				</connector>
+				<connector uid="145" angle="6.78365">
+					<from>Vaccines_Check</from>
+					<to>Vaccine_Proportions_Allocated</to>
+				</connector>
+				<aux x="635.673" y="440.923" width="37.4492" height="37.4492" name="Behavioural Impact"/>
+				<connector uid="146" angle="269.971">
+					<from>Behavioural_Impact</from>
+					<to>Lambda</to>
+				</connector>
+				<aux background="#00FDFF" x="585.359" y="356.825" width="26.1494" height="26.1494" name="Mobility Reduction 00-14"/>
+				<connector uid="147" angle="182.626">
+					<from>Possible_Behavioural_Effect_of_Signal_on_Contacts</from>
+					<to>Behavioural_Impact</to>
+				</connector>
+				<connector uid="148" angle="325.303">
+					<from>&quot;Mobility_Reduction_00-14&quot;</from>
+					<to>Behavioural_Impact</to>
+				</connector>
+				<aux background="#00FDFF" x="523.528" y="413.238" width="25.041" height="25.041" name="Mobility Reduction 15-44"/>
+				<connector uid="150" angle="0.947078">
+					<from>&quot;Mobility_Reduction_15-44&quot;</from>
+					<to>Behavioural_Impact</to>
+				</connector>
+				<aux background="#00FDFF" x="540.552" y="482.61" width="27.751" height="27.751" name="Mobility Reduction 45-65P"/>
+				<connector uid="152" angle="44.0387">
+					<from>&quot;Mobility_Reduction_45-65P&quot;</from>
+					<to>Behavioural_Impact</to>
+				</connector>
+				<aux background="white" label_side="top" x="852.154" y="371.765" width="23.4727" height="23.4727" name="ALPHA-00-04"/>
+				<connector uid="156" angle="238.648">
+					<from>&quot;ALPHA-00-04&quot;</from>
+					<to>PAR_ALPHA</to>
+				</connector>
+				<aux background="white" x="900.45" y="404.238" name="ALPHA-05-14"/>
+				<connector uid="157" angle="229.633">
+					<from>&quot;ALPHA-05-14&quot;</from>
+					<to>PAR_ALPHA</to>
+				</connector>
+				<aux background="white" x="907.525" y="443.548" name="ALPHA-15-29"/>
+				<connector uid="158" angle="182.399">
+					<from>&quot;ALPHA-15-29&quot;</from>
+					<to>PAR_ALPHA</to>
+				</connector>
+				<aux background="white" x="925.525" y="491.078" name="ALPHA-30-44"/>
+				<connector uid="159" angle="182.646">
+					<from>&quot;ALPHA-30-44&quot;</from>
+					<to>PAR_ALPHA</to>
+				</connector>
+				<aux background="white" x="871.525" y="534.802" name="ALPHA-45-64"/>
+				<connector uid="160" angle="144.336">
+					<from>&quot;ALPHA-45-64&quot;</from>
+					<to>PAR_ALPHA</to>
+				</connector>
+				<aux background="white" x="791.411" y="504.947" name="ALPHA-65+"/>
+				<connector uid="161" angle="81.9808">
+					<from>&quot;ALPHA-65+&quot;</from>
+					<to>PAR_ALPHA</to>
+				</connector>
+				<stacked_container uid="173" x="116.688" y="14.4621" width="773.773" height="462.813" minimized="true">
+					<table orientation="horizontal" isee:start_time="200" isee:stop_time="200" interval="1" report_balances="beginning" report_flows="instantaneous" width="773.773" height="462.813" comparative="true" isee:export_name="SENSITIVITY" isee:mark_for_export="true" isee:comparative_group_by_run="true" title="SENS OUTPUTS">
+						<item type="time"/>
+						<item>
+							<entity name="H_Attack_Rate"/>
+						</item>
+						<item>
+							<entity name="Net_Population_Coverage"/>
+						</item>
+						<item>
+							<entity name="Production_Setup_Responsiveness"/>
+						</item>
+						<item>
+							<entity name="Production_Delay_Fraction"/>
+						</item>
+						<item>
+							<entity name="Distribution_Delay_Fraction"/>
+						</item>
+						<item>
+							<entity name="Susceptibility_Multiplier"/>
+						</item>
+						<item>
+							<entity name="Reporting_Fraction"/>
+						</item>
+						<item>
+							<entity name="Case_Reporting_Responsiveness"/>
+						</item>
+						<item>
+							<entity name="Hospitalisation_Reporting_Responsiveness"/>
+						</item>
+						<item>
+							<entity name="Use_Cases_Flag"/>
+						</item>
+						<item>
+							<entity name='"Vaccinate_00-14"'/>
+						</item>
+						<item>
+							<entity name='"Vaccinate_15-44"'/>
+						</item>
+						<item>
+							<entity name='"Vaccinate_45-65P"'/>
+						</item>
+						<item>
+							<entity name='"Mobility_Reduction_00-14"'/>
+						</item>
+						<item>
+							<entity name='"Mobility_Reduction_15-44"'/>
+						</item>
+						<item>
+							<entity name='"Mobility_Reduction_45-65P"'/>
+						</item>
+					</table>
+				</stacked_container>
+				<connector uid="189" angle="133.686">
+					<from>Reporting_Fraction</from>
+					<to>Incidence</to>
+				</connector>
+				<stacked_container uid="190" x="83.1939" y="300.638" width="555.504" height="355.87" minimized="true">
+					<graph legend_position="none" width="555.504" height="355.87" comparative="true" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="H_Attack_Rate"/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<aux x="1119.82" y="353.546" width="32.707" height="32.707" name="Total ER"/>
+				<connector uid="192" angle="68.4598">
+					<from>ER</from>
+					<to>Total_ER</to>
+				</connector>
+				<connector uid="193" angle="93.9938">
+					<from>Total_ER</from>
+					<to>Incidence</to>
+				</connector>
+				<aux background="#942192" x="887.259" y="879.37" width="34.6797" height="34.6797" name="Susceptibility Multiplier"/>
+				<connector uid="195" angle="17.6866">
+					<from>Susceptibility_Multiplier</from>
+					<to>U</to>
+				</connector>
+				<aux x="862.525" y="285.934" width="33.4883" height="33.4883" name="Cases Signal"/>
+				<connector uid="196" angle="192.584">
+					<from>Cases_Signal</from>
+					<to>Possible_Behavioural_Effect_of_Signal_on_Contacts</to>
+				</connector>
+				<connector uid="197" angle="245.139">
+					<from>Reported_Incidence</from>
+					<to>Cases_Signal</to>
+				</connector>
+				<connector uid="199" angle="287.049">
+					<from>Vaccines_in_Production</from>
+					<to>Completions</to>
+				</connector>
+				<aux x="888.137" y="940.201" width="25.0234" height="25.0234" name="U 00-04"/>
+				<aux x="921.939" y="976.763" width="25.7227" height="25.7227" name="U 05-14"/>
+				<aux x="977.692" y="989.072" width="24.6797" height="24.6797" name="U 15-29"/>
+				<aux x="1022.53" y="965.225" width="23.8477" height="23.8477" name="U 30-44"/>
+				<aux x="1064.38" y="946.711" width="25.7813" height="25.7813" name="U 45-64"/>
+				<aux x="1087.15" y="905.426" width="25.0938" height="25.0938" name="U 65P"/>
+				<connector uid="202" angle="6.25942">
+					<from>&quot;U_00-04&quot;</from>
+					<to>U</to>
+				</connector>
+				<connector uid="203" angle="43.7494">
+					<from>&quot;U_05-14&quot;</from>
+					<to>U</to>
+				</connector>
+				<connector uid="204" angle="90">
+					<from>&quot;U_15-29&quot;</from>
+					<to>U</to>
+				</connector>
+				<connector uid="205" angle="100.051">
+					<from>&quot;U_30-44&quot;</from>
+					<to>U</to>
+				</connector>
+				<connector uid="206" angle="128.104">
+					<from>&quot;U_45-64&quot;</from>
+					<to>U</to>
+				</connector>
+				<connector uid="207" angle="137.73">
+					<from>U_65P</from>
+					<to>U</to>
+				</connector>
+				<stock label_side="center" x="1149.94" y="169.705" width="88.9141" height="61.082" name="Reported\nHospitalisations"/>
+				<flow x="1197.86" y="285.917" name="CRH">
+					<pts>
+						<pt x="1197.86" y="350.047"/>
+						<pt x="1197.86" y="230.788"/>
+					</pts>
+				</flow>
+				<aux x="1311.89" y="284.522" name="Error RH"/>
+				<connector uid="214" angle="341.928">
+					<from>Reported_Hospitalisations</from>
+					<to>Error_RH</to>
+				</connector>
+				<connector uid="215" angle="203.025">
+					<from>Error_RH</from>
+					<to>CRH</to>
+				</connector>
+				<aux x="1278.51" y="362.765" name="Total\nHospitalisations"/>
+				<connector uid="217" angle="101.327">
+					<from>RRH</from>
+					<to>Total_Hospitalisations</to>
+				</connector>
+				<connector uid="218" angle="29.0309">
+					<from>Total_Hospitalisations</from>
+					<to>Error_RH</to>
+				</connector>
+				<aux background="#00FDFF" x="961.735" y="351.044" width="37.7109" height="37.7109" name="Use Cases Flag"/>
+				<connector uid="219" angle="131.069">
+					<from>Use_Cases_Flag</from>
+					<to>Cases_Signal</to>
+				</connector>
+				<connector uid="220" angle="215.512">
+					<from>Reported_Hospitalisations</from>
+					<to>Cases_Signal</to>
+				</connector>
+				<aux background="#942192" x="1232.74" y="82.9657" width="30.8672" height="30.8672" name="Hospitalisation\nReporting Responsiveness"/>
+				<connector uid="222" angle="298.092">
+					<from>Hospitalisation_Reporting_Responsiveness</from>
+					<to>CRH</to>
+				</connector>
+				<stacked_container uid="225" x="128.348" y="202.548" width="471.239" height="257.847">
+					<graph legend_position="none" width="471.239" height="257.847" comparative="true" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" title="Hospitalisation Rate" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="H_Attack_Rate"/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<stacked_container uid="226" x="372.846" y="160.209" width="965.118" height="580.061" minimized="true">
+					<table interval="1" report_balances="beginning" report_flows="instantaneous" width="965.118" height="580.061" title="S STOCKS">
+						<item type="time"/>
+						<item>
+							<format precision="0.001" scale_by="1"/>
+							<entity name="S[*]"/>
+						</item>
+						<item>
+							<entity name="E[*]"/>
+						</item>
+						<item>
+							<format precision="0.0001" scale_by="1"/>
+							<entity name="I[*]"/>
+						</item>
+						<item>
+							<format precision="0.0001" scale_by="1"/>
+							<entity name="R[*]"/>
+						</item>
+						<item>
+							<entity name="RH[*]"/>
+						</item>
+						<item>
+							<format precision="0.001" scale_by="1"/>
+							<entity name="N_Total"/>
+						</item>
+					</table>
+				</stacked_container>
+				<stacked_container uid="227" x="176.128" y="389.157" width="710.716" height="291.29" minimized="true" name="LAMBDA">
+					<table interval="DT" report_balances="beginning" report_flows="instantaneous" width="710.716" height="291.29" title="LAMBDA">
+						<item type="time"/>
+						<item>
+							<format precision="full" scale_by="1"/>
+							<entity name="Lambda[*]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<stacked_container uid="228" x="47.8741" y="606.518" width="922.004" height="311.705" minimized="true" name="LAMBDA BASE">
+					<table interval="DT" report_balances="beginning" report_flows="instantaneous" width="922.004" height="311.705" title="LAMBDA BASE">
+						<item type="time"/>
+						<item>
+							<format precision="max" scale_by="1"/>
+							<entity name="Lambda_No_Behaviour_Loop[*]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<stacked_container uid="229" x="47.8741" y="493.947" width="799.531" height="343.162" minimized="true">
+					<table interval="DT" report_balances="beginning" report_flows="instantaneous" width="799.531" height="343.162" title="R STOCKS">
+						<item type="time"/>
+						<item>
+							<format precision="0.001" scale_by="1"/>
+							<entity name="S[*]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<aux x="1151.13" y="927.082" name="N Total"/>
+				<connector uid="230" angle="294.802">
+					<from>N</from>
+					<to>N_Total</to>
+				</connector>
+				<stacked_container uid="231" x="78.9813" y="393.238" width="696.379" height="486.511" minimized="true" name="IR">
+					<table interval="DT" report_balances="beginning" report_flows="instantaneous" width="696.379" height="486.511" title="IR">
+						<item type="time"/>
+						<item>
+							<format precision="full" scale_by="1"/>
+							<entity name="IR[*]"/>
+						</item>
+						<item>
+							<format precision="full" scale_by="1"/>
+							<entity name="ER[*]"/>
+						</item>
+						<item>
+							<format precision="full" scale_by="1"/>
+							<entity name="RR[*]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<stacked_container uid="232" x="548.569" y="155.745" width="589.169" height="582.505" minimized="true">
+					<graph width="589.169" height="582.505" type="time_series" show_grid="true" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="9" num_y_grid_lines="5" num_x_labels="9" num_y_labels="5" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name='Lambda["A00-04"]'/>
+						</plot>
+						<plot color="red" pen_style="dot_dashed" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
+							<entity name='Lambda["A65+"]'/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<stacked_container uid="233" x="902.68" y="361.809" minimized="true">
+					<table interval="DT" report_balances="beginning" report_flows="instantaneous" width="350" height="250">
+						<item type="time"/>
+						<item>
+							<format precision="full" scale_by="1"/>
+							<entity name="Possible_Behavioural_Effect_of_Signal_on_Contacts[*]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<aux x="1278.51" y="963.27" name="Per Capita Test"/>
+				<connector uid="235" angle="303.137">
+					<from>C</from>
+					<to>Per_Capita_Test</to>
+				</connector>
+				<connector uid="236" angle="338.738">
+					<from>N</from>
+					<to>Per_Capita_Test</to>
+				</connector>
+				<alias font_style="italic" uid="23" x="1524.73" y="585.362" width="23.0039" height="23.0039">
+					<of>N</of>
+				</alias>
+				<alias font_style="italic" uid="66" x="498.402" y="122.423" width="23.0039" height="23.0039">
+					<of>N</of>
+				</alias>
+				<alias font_style="italic" uid="90" x="692.781" y="821.337" width="23.0039" height="23.0039">
+					<of>N</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="130" x="241.692" y="840.985" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>Vaccines_Per_Person</of>
+				</alias>
+			</view>
+		</views>
+	</model>
+</xmile>
+

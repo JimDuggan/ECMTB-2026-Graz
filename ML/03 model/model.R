@@ -28,7 +28,7 @@ rf_model %>% translate()
 
 # Set the workflow
 rf_wkfl <- workflow() %>%
-            add_formula(PAYOFF ~ .) %>%
+            add_formula(HAttackRate ~ .) %>%
             add_model(rf_model)
 
 # Choose hyperparameter grid

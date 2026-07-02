@@ -36,7 +36,7 @@ rf_tuned <- rf_wkfl %>%
 
 explainer_rf <- explain_tidymodels(rf_tuned,
                                    data=sim_test[,-1],
-                                   y=sim_test$PAYOFF,
+                                   y=sim_test$HAttackRate,
                                    label="random forest",
                                    verbose = FALSE)
 
@@ -59,12 +59,12 @@ rf_pdp_categ_tbl <- as_tibble(rf_pdp_categ$agr_profiles)
 
 
 ggplot(rf_pdp_categ_tbl, aes(x=`_yhat_`, y=`_vname_`,fill=`_x_`))+
-  geom_col(position="dodge")+xlab("Payoff")+ylab("Flag Variable")
-
+  geom_col(position="dodge")+xlab("Hospital Attack Rate")+ylab("Flag Variable")+
+  labs(fill="Parameter Activated")
 
 vars_contin <- sim_test %>%
                  select_if(is.numeric) %>%
-                 select(-PAYOFF) %>%
+                 select(-HAttackRate) %>%
                  names()
 
 rf_pdp_pars <- model_profile(explainer_rf,

@@ -36,7 +36,7 @@ rf_tuned <- rf_wkfl %>%
 
 explainer_rf <- explain_tidymodels(rf_tuned,
                                    data=sim_test[,-1],
-                                   y=sim_test$PAYOFF,
+                                   y=sim_test$HAttackRate,
                                    label="random forest",
                                    verbose = FALSE)
 

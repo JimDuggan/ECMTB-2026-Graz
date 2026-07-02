@@ -235,5 +235,5 @@ run_seirabv_model<- function(start=0,
 }
 
 # One single run, default values
-sim <- run_seirabv_model()
+sim <- run_seirabv_model(finish = 400)
 
