@@ -18,6 +18,8 @@ organise_as_wide <- function(f0){
     mutate(Variable=trimws(str_replace_all(Variable,'\"',""))) %>%
     mutate(Variable=str_replace_all(Variable,"-","_")) %>%
     mutate(Variable=str_replace_all(Variable,"\\+","_Plus")) %>%
+    mutate(Variable=str_replace_all(Variable,"\\[","_")) %>%
+    mutate(Variable=str_replace_all(Variable,"\\]","")) %>%
     mutate(Variable=str_remove_all(Variable," ")) %>%
     mutate(Run=str_replace_all(Run,"=","")) %>%
     mutate(Run=as.integer(str_extract(Run, "(\\d)+"))) %>%
@@ -38,17 +40,22 @@ sens_data_1 <- organise_as_wide(s_file)
 # Organise the data format and tidy up column names
 sens_data_2 <- sens_data_1 %>%
                mutate(UseCasesFlag=as.logical(UseCasesFlag),
-                      Vaccinate00_14=as.logical(Vaccinate00_14),
-                      Vaccinate15_44=as.logical(Vaccinate15_44),
-                      Vaccinate45_65P=as.logical(Vaccinate45_65P),
-                      MobilityReduction00_14=as.logical(MobilityReduction00_14),
-                      MobilityReduction15_44=as.logical(MobilityReduction15_44),
-                      MobilityReduction45_65P=as.logical(MobilityReduction45_65P))
+                      VaccinateFlags_A00_04=as.logical(VaccinateFlags_A00_04),
+                      VaccinateFlags_A05_14=as.logical(VaccinateFlags_A05_14),
+                      VaccinateFlags_A15_29=as.logical(VaccinateFlags_A15_29),
+                      VaccinateFlags_A30_44=as.logical(VaccinateFlags_A30_44 ),
+                      VaccinateFlags_A45_64=as.logical(VaccinateFlags_A45_64),
+                      VaccinateFlags_A65_Plus =as.logical(VaccinateFlags_A65_Plus),
+                      MobilityReduction00_04=as.logical(MobilityReduction00_04),
+                      MobilityReduction05_14=as.logical(MobilityReduction05_14),
+                      MobilityReduction15_29=as.logical(MobilityReduction15_29),
+                      MobilityReduction30_44=as.logical(MobilityReduction30_44),
+                      MobilityReduction45_64=as.logical(MobilityReduction45_64),
+                      MobilityReduction65P=as.logical(MobilityReduction65P))
 
 
 
 write_csv(sens_data_2,"ML/datasets/SM_Sensitivity_Input.csv")
-
 
 
 

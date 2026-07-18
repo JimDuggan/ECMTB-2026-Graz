@@ -2,13 +2,13 @@
 <xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
 	<header>
 		<smile version="1.0" namespace="std, isee" uses_arrays="2"/>
-		<name>SEIRABV v3.3</name>
+		<name>SEIRABV v3.4</name>
 		<uuid>ff4bf241-7c32-4926-9313-1d3cebccaf8f</uuid>
 		<vendor>isee systems, inc.</vendor>
-		<product version="4.3" isee:build_number="3952" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+		<product version="4.3.1" isee:build_number="3962" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
-		<status verified="true" mixed="false" trusted="true" tampered="false" uses="false" analyzed="false" log_truncated="false" timestamp="1782991687" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="false" want_log="false" sampling="1" signature="ay/k2GIuKVH1MYIFPcU4AdDYg4+Nwj2qd0bM4NgZCqZxtQnUsJf49wZSVaFLIF4Atv+LHkJaRPLyrURyD6EHBQ=="/>
+		<status verified="true" mixed="false" trusted="true" tampered="false" uses="false" analyzed="false" log_truncated="false" timestamp="1783153386" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="false" want_log="false" sampling="1" signature="Z/BML+UEXPREwMFEfAjEP9EtdvQTCmiLGQKSpdRNJprJKHjNTQ77arm1Nwb6CsTlpANeYrDR/tH63R0zdgCzBQ=="/>
 	</ai_information>
 	<sim_specs isee:sim_duration="0" isee:run_prefix="Run" isee:simulation_delay="0" isee:restore_on_start="false" method="Euler" time_units="Days" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="true" isee:loop_scores="true" isee:loop_exhaustive_allowed="1000">
 		<start>0</start>
@@ -45,7 +45,7 @@
 		</export>
 	</data>
 	<isee:sensi_specs_list active_index="0">
-		<isee:sensi_specs name="Sensitivity Sweep" method="latin_hypercube" runs="2000">
+		<isee:sensi_specs name="Sensitivity Sweep" method="latin_hypercube" runs="25000">
 			<isee:variable type="uniform" min="0.2" max="0.8" seed="12345" name="Net_Population_Coverage" num_samples="5"/>
 			<isee:variable type="uniform" min="0.01" max="0.05" name="Production_Setup_Responsiveness" num_samples="5"/>
 			<isee:variable type="uniform" min="0.01" max="0.05" name="Production_Delay_Fraction" num_samples="5"/>
@@ -53,13 +53,19 @@
 			<isee:variable type="uniform" min="0" max="1" name="Reporting_Fraction" num_samples="5"/>
 			<isee:variable type="uniform" min="0.1" max="1" name="Case_Reporting_Responsiveness" num_samples="5"/>
 			<isee:variable type="uniform" min="0.1" max="1" name="Hospitalisation_Reporting_Responsiveness" num_samples="5"/>
-			<isee:variable type="adhoc" name='"Vaccinate_00-14"'>0,1</isee:variable>
-			<isee:variable type="adhoc" name='"Vaccinate_15-44"'>0,1</isee:variable>
-			<isee:variable type="adhoc" name='"Vaccinate_45-65P"'>0,1</isee:variable>
-			<isee:variable type="adhoc" name='"Mobility_Reduction_00-14"'>0,1</isee:variable>
-			<isee:variable type="adhoc" name='"Mobility_Reduction_15-44"'>0,1</isee:variable>
-			<isee:variable type="adhoc" name='"Mobility_Reduction_45-65P"'>0,1</isee:variable>
 			<isee:variable type="adhoc" name="Use_Cases_Flag">0,1</isee:variable>
+			<isee:variable type="adhoc" name='Vaccinate_Flags["A00-04"]'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='Vaccinate_Flags["A05-14"]'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='Vaccinate_Flags["A15-29"]'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='Vaccinate_Flags["A30-44"]'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='Vaccinate_Flags["A45-64"]'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='Vaccinate_Flags["A65+"]'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='"Mobility_Reduction_00-04"'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='"Mobility_Reduction_05-14"'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='"Mobility_Reduction_15-29"'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='"Mobility_Reduction_30-44"'>0,1</isee:variable>
+			<isee:variable type="adhoc" name='"Mobility_Reduction_45-64"'>0,1</isee:variable>
+			<isee:variable type="adhoc" name="Mobility_Reduction_65P">0,1</isee:variable>
 		</isee:sensi_specs>
 	</isee:sensi_specs_list>
 	<isee:optimizer_specs_list active_index="0">
@@ -498,7 +504,7 @@ Susceptibility of an age cohort</doc>
 				<non_negative/>
 				<units>Vaccines/Days</units>
 			</flow>
-			<stock name="Total\nProduced">
+			<stock name="Total\nVaccines\nProduced">
 				<eqn>0</eqn>
 				<inflow>ITP</inflow>
 				<units>Vaccines</units>
@@ -517,7 +523,7 @@ Susceptibility of an age cohort</doc>
 				<units>1/Days</units>
 			</aux>
 			<aux name="Total Already Started">
-				<eqn>Vaccines_in_Production+Total_Produced</eqn>
+				<eqn>Vaccines_in_Production+Total_Vaccines_Produced</eqn>
 				<units>Vaccines</units>
 			</aux>
 			<aux name="Production Setup\nResponsiveness">
@@ -548,27 +554,27 @@ Susceptibility of an age cohort</doc>
 				<non_negative/>
 				<units>Vaccines/Days</units>
 			</flow>
-			<aux name="Vaccinate Flag">
+			<aux name="Vaccinate Flags">
 				<dimensions>
 					<dim name="Cohort"/>
 				</dimensions>
 				<element subscript='"A00-04"'>
-					<eqn>&quot;Vaccinate_00-14&quot;</eqn>
+					<eqn>0</eqn>
 				</element>
 				<element subscript='"A05-14"'>
-					<eqn>&quot;Vaccinate_00-14&quot;</eqn>
+					<eqn>0</eqn>
 				</element>
 				<element subscript='"A15-29"'>
-					<eqn>&quot;Vaccinate_15-44&quot;</eqn>
+					<eqn>0</eqn>
 				</element>
 				<element subscript='"A30-44"'>
-					<eqn>&quot;Vaccinate_15-44&quot;</eqn>
+					<eqn>0</eqn>
 				</element>
 				<element subscript='"A45-64"'>
-					<eqn>&quot;Vaccinate_45-65P&quot;</eqn>
+					<eqn>0</eqn>
 				</element>
 				<element subscript='"A65+"'>
-					<eqn>&quot;Vaccinate_45-65P&quot;</eqn>
+					<eqn>0</eqn>
 				</element>
 				<units>Dimensionless</units>
 			</aux>
@@ -576,7 +582,7 @@ Susceptibility of an age cohort</doc>
 				<dimensions>
 					<dim name="Cohort"/>
 				</dimensions>
-				<eqn>IF Vaccines_Check &gt; 0 THEN Vaccinate_Flag*N/SUM(Vaccinate_Flag*N) ELSE 0</eqn>
+				<eqn>IF Vaccines_Check &gt; 0 THEN Vaccinate_Flags*N/SUM(Vaccinate_Flags*N) ELSE 0</eqn>
 				<isee:delay_aux/>
 				<units>Dimensionless</units>
 			</aux>
@@ -612,21 +618,9 @@ Susceptibility of an age cohort</doc>
 				<eqn>0.5</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Vaccines in Stockpile">
+			<aux name="Vaccines in Storage">
 				<eqn>Vaccines_in_Storage_1+Vaccines_in_Storage_2</eqn>
 				<units>Vaccines</units>
-			</aux>
-			<aux name="Vaccinate 45-65P">
-				<eqn>0</eqn>
-				<units>Dimensionless</units>
-			</aux>
-			<aux name="Vaccinate 15-44">
-				<eqn>0</eqn>
-				<units>Dimensionless</units>
-			</aux>
-			<aux name="Vaccinate 00-14">
-				<eqn>0</eqn>
-				<units>Dimensionless</units>
 			</aux>
 			<aux name="Hospitalisation Multiplier">
 				<eqn>1</eqn>
@@ -665,38 +659,38 @@ Susceptibility of an age cohort</doc>
 				<units>Dimensionless</units>
 			</aux>
 			<aux name="Vaccines Check">
-				<eqn>SUM(Vaccinate_Flag)</eqn>
+				<eqn>SUM(Vaccinate_Flags)</eqn>
 			</aux>
 			<aux name="Behavioural Impact">
 				<dimensions>
 					<dim name="Cohort"/>
 				</dimensions>
 				<element subscript='"A00-04"'>
-					<eqn>IF &quot;Mobility_Reduction_00-14&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A00-04&quot;] ELSE 1</eqn>
+					<eqn>IF &quot;Mobility_Reduction_00-04&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A00-04&quot;] ELSE 1</eqn>
 				</element>
 				<element subscript='"A05-14"'>
-					<eqn>IF &quot;Mobility_Reduction_00-14&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A05-14&quot;] ELSE 1</eqn>
+					<eqn>IF &quot;Mobility_Reduction_05-14&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A05-14&quot;] ELSE 1</eqn>
 				</element>
 				<element subscript='"A15-29"'>
-					<eqn>IF &quot;Mobility_Reduction_15-44&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A15-29&quot;] ELSE 1</eqn>
+					<eqn>IF &quot;Mobility_Reduction_15-29&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A15-29&quot;] ELSE 1</eqn>
 				</element>
 				<element subscript='"A30-44"'>
-					<eqn>IF &quot;Mobility_Reduction_15-44&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A30-44&quot;] ELSE 1</eqn>
+					<eqn>IF &quot;Mobility_Reduction_30-44&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A30-44&quot;] ELSE 1</eqn>
 				</element>
 				<element subscript='"A45-64"'>
-					<eqn>IF &quot;Mobility_Reduction_45-65P&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A45-64&quot;] ELSE 1</eqn>
+					<eqn>IF &quot;Mobility_Reduction_45-64&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A45-64&quot;] ELSE 1</eqn>
 				</element>
 				<element subscript='"A65+"'>
-					<eqn>IF &quot;Mobility_Reduction_45-65P&quot; = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A65+&quot;] ELSE 1</eqn>
+					<eqn>IF Mobility_Reduction_65P = 1 THEN Possible_Behavioural_Effect_of_Signal_on_Contacts[&quot;A65+&quot;] ELSE 1</eqn>
 				</element>
 			</aux>
-			<aux name="Mobility Reduction 00-14">
+			<aux name="Mobility Reduction 00-04">
 				<eqn>1</eqn>
 			</aux>
-			<aux name="Mobility Reduction 15-44">
+			<aux name="Mobility Reduction 15-29">
 				<eqn>1</eqn>
 			</aux>
-			<aux name="Mobility Reduction 45-65P">
+			<aux name="Mobility Reduction 45-64">
 				<eqn>1</eqn>
 			</aux>
 			<aux name="ALPHA-00-04">
@@ -761,7 +755,7 @@ Susceptibility of an age cohort</doc>
 				<eqn>1</eqn>
 			</aux>
 			<aux name="Hospitalisation\nReporting Responsiveness">
-				<eqn>0.1</eqn>
+				<eqn>0.5</eqn>
 			</aux>
 			<aux name="N Total">
 				<eqn>SUM(N)</eqn>
@@ -772,6 +766,15 @@ Susceptibility of an age cohort</doc>
 					<dim name="Cohort"/>
 				</dimensions>
 				<eqn>C/N[@2]</eqn>
+			</aux>
+			<aux name="Mobility Reduction 05-14">
+				<eqn>1</eqn>
+			</aux>
+			<aux name="Mobility Reduction 30-44">
+				<eqn>1</eqn>
+			</aux>
+			<aux name="Mobility Reduction 65P">
+				<eqn>1</eqn>
 			</aux>
 		</variables>
 		<views>
@@ -822,7 +825,7 @@ Susceptibility of an age cohort</doc>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="797" page_height="577" isee:page_cols="4" isee:page_rows="3" isee:scroll_x="14" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="822" page_height="575" isee:page_cols="4" isee:page_rows="3" isee:scroll_x="86" isee:scroll_y="237" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -949,9 +952,9 @@ Susceptibility of an age cohort</doc>
 					<from>Reported_Incidence</from>
 					<to>Error</to>
 				</connector>
-				<aux x="749.58" y="334.55" width="37.2149" height="37.2149" name="Possible Behavioural Effect of Signal\non Contacts"/>
+				<aux x="725.295" y="306.37" width="37.2149" height="37.2149" name="Possible Behavioural Effect of Signal\non Contacts"/>
 				<aux background="white" x="808.286" y="430.077" width="33.8398" height="33.8398" name="PAR ALPHA"/>
-				<connector uid="39" angle="151.031">
+				<connector uid="39" angle="153.424">
 					<from>PAR_ALPHA</from>
 					<to>Possible_Behavioural_Effect_of_Signal_on_Contacts</to>
 				</connector>
@@ -1052,7 +1055,7 @@ Susceptibility of an age cohort</doc>
 						<pt x="337.227" y="369.44"/>
 					</pts>
 				</flow>
-				<stock label_side="center" x="556.922" y="205.47" width="58.9961" height="50.418" name="Total\nProduced"/>
+				<stock label_side="center" x="556.922" y="205.47" width="58.9961" height="50.418" name="Total\nVaccines\nProduced"/>
 				<flow x="582.938" y="291.638" name="ITP">
 					<pts>
 						<pt x="582.938" y="327.388"/>
@@ -1085,7 +1088,7 @@ Susceptibility of an age cohort</doc>
 					<to>Total_Already_Started</to>
 				</connector>
 				<connector uid="72" angle="191.626">
-					<from>Total_Produced</from>
+					<from>Total_Vaccines_Produced</from>
 					<to>Total_Already_Started</to>
 				</connector>
 				<aux background="#942192" x="237.558" y="105.394" width="26.2695" height="26.2695" name="Production Setup\nResponsiveness"/>
@@ -1136,10 +1139,10 @@ Susceptibility of an age cohort</doc>
 					<from>Vaccines_in_Storage_2</from>
 					<to>Becoming_Available</to>
 				</connector>
-				<aux background="white" x="496.347" y="774.168" width="25.0586" height="25.0586" name="Vaccinate Flag"/>
+				<aux background="#942192" x="496.347" y="774.168" width="25.0586" height="25.0586" name="Vaccinate Flags"/>
 				<aux label_side="bottom" x="599.587" y="762.56" width="22.7773" height="22.7773" name="Vaccine Proportions Allocated"/>
 				<connector uid="91" angle="28.5475">
-					<from>Vaccinate_Flag</from>
+					<from>Vaccinate_Flags</from>
 					<to>Vaccine_Proportions_Allocated</to>
 				</connector>
 				<connector uid="92" angle="95.7018">
@@ -1191,29 +1194,14 @@ Susceptibility of an age cohort</doc>
 					<from>Net_Population_Coverage</from>
 					<to>Target_Vaccines</to>
 				</connector>
-				<aux x="432.473" y="487.372" name="Vaccines in Stockpile"/>
+				<aux x="432.473" y="487.372" name="Vaccines in Storage"/>
 				<connector uid="108" angle="345.985">
 					<from>Vaccines_in_Storage_1</from>
-					<to>Vaccines_in_Stockpile</to>
+					<to>Vaccines_in_Storage</to>
 				</connector>
 				<connector uid="109" angle="13.9259">
 					<from>Vaccines_in_Storage_2</from>
-					<to>Vaccines_in_Stockpile</to>
-				</connector>
-				<aux background="#00FDFF" x="560.295" y="855.109" width="31.6426" height="31.6426" name="Vaccinate 45-65P"/>
-				<connector uid="102" angle="113.265">
-					<from>&quot;Vaccinate_45-65P&quot;</from>
-					<to>Vaccinate_Flag</to>
-				</connector>
-				<aux background="#00FDFF" x="462.4" y="865.128" width="27.2334" height="27.2334" name="Vaccinate 15-44"/>
-				<connector uid="100" angle="48.6159">
-					<from>&quot;Vaccinate_15-44&quot;</from>
-					<to>Vaccinate_Flag</to>
-				</connector>
-				<aux background="#00FDFF" x="412.72" y="799.227" width="27.6094" height="27.6094" name="Vaccinate 00-14"/>
-				<connector uid="98" angle="30.7853">
-					<from>&quot;Vaccinate_00-14&quot;</from>
-					<to>Vaccinate_Flag</to>
+					<to>Vaccines_in_Storage</to>
 				</connector>
 				<aux background="#942192" label_side="bottom" x="1421.5" y="660.381" width="29.2026" height="29.2026" name="Hospitalisation Multiplier"/>
 				<connector uid="124" angle="136.817">
@@ -1243,7 +1231,7 @@ Susceptibility of an age cohort</doc>
 				</connector>
 				<aux x="494.836" y="725.989" name="Vaccines Check"/>
 				<connector uid="144" angle="89.1694">
-					<from>Vaccinate_Flag</from>
+					<from>Vaccinate_Flags</from>
 					<to>Vaccines_Check</to>
 				</connector>
 				<connector uid="145" angle="6.78365">
@@ -1255,23 +1243,23 @@ Susceptibility of an age cohort</doc>
 					<from>Behavioural_Impact</from>
 					<to>Lambda</to>
 				</connector>
-				<aux background="#00FDFF" x="585.359" y="356.825" width="26.1494" height="26.1494" name="Mobility Reduction 00-14"/>
-				<connector uid="147" angle="182.626">
+				<aux background="#00FDFF" x="615.918" y="324.895" width="26.1494" height="26.1494" name="Mobility Reduction 00-04"/>
+				<connector uid="147" angle="195.915">
 					<from>Possible_Behavioural_Effect_of_Signal_on_Contacts</from>
 					<to>Behavioural_Impact</to>
 				</connector>
-				<connector uid="148" angle="325.303">
-					<from>&quot;Mobility_Reduction_00-14&quot;</from>
+				<connector uid="148" angle="305.15">
+					<from>&quot;Mobility_Reduction_00-04&quot;</from>
 					<to>Behavioural_Impact</to>
 				</connector>
-				<aux background="#00FDFF" x="523.528" y="413.238" width="25.041" height="25.041" name="Mobility Reduction 15-44"/>
-				<connector uid="150" angle="0.947078">
-					<from>&quot;Mobility_Reduction_15-44&quot;</from>
+				<aux background="#00FDFF" label_side="bottom" x="514.524" y="391.717" width="25.041" height="25.041" name="Mobility Reduction 15-29"/>
+				<connector uid="150" angle="353.413">
+					<from>&quot;Mobility_Reduction_15-29&quot;</from>
 					<to>Behavioural_Impact</to>
 				</connector>
-				<aux background="#00FDFF" x="540.552" y="482.61" width="27.751" height="27.751" name="Mobility Reduction 45-65P"/>
-				<connector uid="152" angle="44.0387">
-					<from>&quot;Mobility_Reduction_45-65P&quot;</from>
+				<aux background="#00FDFF" x="524.925" y="496.372" width="27.751" height="27.751" name="Mobility Reduction 45-64"/>
+				<connector uid="152" angle="47.4507">
+					<from>&quot;Mobility_Reduction_45-64&quot;</from>
 					<to>Behavioural_Impact</to>
 				</connector>
 				<aux background="white" label_side="top" x="852.154" y="371.765" width="23.4727" height="23.4727" name="ALPHA-00-04"/>
@@ -1304,7 +1292,7 @@ Susceptibility of an age cohort</doc>
 					<from>&quot;ALPHA-65+&quot;</from>
 					<to>PAR_ALPHA</to>
 				</connector>
-				<stacked_container uid="173" x="116.688" y="14.4621" width="773.773" height="462.813" minimized="true">
+				<stacked_container uid="173" x="116.688" y="14.4621" width="773.773" height="462.813" minimized="true" name="SENS OUTPUTS">
 					<table orientation="horizontal" isee:start_time="200" isee:stop_time="200" interval="1" report_balances="beginning" report_flows="instantaneous" width="773.773" height="462.813" comparative="true" isee:export_name="SENSITIVITY" isee:mark_for_export="true" isee:comparative_group_by_run="true" title="SENS OUTPUTS">
 						<item type="time"/>
 						<item>
@@ -1323,9 +1311,6 @@ Susceptibility of an age cohort</doc>
 							<entity name="Distribution_Delay_Fraction"/>
 						</item>
 						<item>
-							<entity name="Susceptibility_Multiplier"/>
-						</item>
-						<item>
 							<entity name="Reporting_Fraction"/>
 						</item>
 						<item>
@@ -1338,22 +1323,25 @@ Susceptibility of an age cohort</doc>
 							<entity name="Use_Cases_Flag"/>
 						</item>
 						<item>
-							<entity name='"Vaccinate_00-14"'/>
+							<entity name="Vaccinate_Flags[*]"/>
 						</item>
 						<item>
-							<entity name='"Vaccinate_15-44"'/>
+							<entity name='"Mobility_Reduction_00-04"'/>
 						</item>
 						<item>
-							<entity name='"Vaccinate_45-65P"'/>
+							<entity name='"Mobility_Reduction_05-14"'/>
 						</item>
 						<item>
-							<entity name='"Mobility_Reduction_00-14"'/>
+							<entity name='"Mobility_Reduction_15-29"'/>
 						</item>
 						<item>
-							<entity name='"Mobility_Reduction_15-44"'/>
+							<entity name='"Mobility_Reduction_30-44"'/>
 						</item>
 						<item>
-							<entity name='"Mobility_Reduction_45-65P"'/>
+							<entity name='"Mobility_Reduction_45-64"'/>
+						</item>
+						<item>
+							<entity name="Mobility_Reduction_65P"/>
 						</item>
 					</table>
 				</stacked_container>
@@ -1383,7 +1371,7 @@ Susceptibility of an age cohort</doc>
 					<to>U</to>
 				</connector>
 				<aux x="862.525" y="285.934" width="33.4883" height="33.4883" name="Cases Signal"/>
-				<connector uid="196" angle="192.584">
+				<connector uid="196" angle="177.5">
 					<from>Cases_Signal</from>
 					<to>Possible_Behavioural_Effect_of_Signal_on_Contacts</to>
 				</connector>
@@ -1464,19 +1452,23 @@ Susceptibility of an age cohort</doc>
 					<from>Hospitalisation_Reporting_Responsiveness</from>
 					<to>CRH</to>
 				</connector>
-				<stacked_container uid="225" x="128.348" y="202.548" width="471.239" height="257.847">
+				<stacked_container uid="225" x="128.348" y="202.548" width="471.239" height="257.847" minimized="true">
 					<graph legend_position="none" width="471.239" height="257.847" comparative="true" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" title="Hospitalisation Rate" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="H_Attack_Rate"/>
 						</plot>
 					</graph>
 				</stacked_container>
-				<stacked_container uid="226" x="372.846" y="160.209" width="965.118" height="580.061" minimized="true">
+				<stacked_container uid="226" x="517.253" y="51.7093" width="965.118" height="580.061" minimized="true">
 					<table interval="1" report_balances="beginning" report_flows="instantaneous" width="965.118" height="580.061" title="S STOCKS">
 						<item type="time"/>
 						<item>
 							<format precision="0.001" scale_by="1"/>
 							<entity name="S[*]"/>
+						</item>
+						<item>
+							<format precision="0.001" scale_by="1"/>
+							<entity name="V[*]"/>
 						</item>
 						<item>
 							<entity name="E[*]"/>
@@ -1495,6 +1487,10 @@ Susceptibility of an age cohort</doc>
 						<item>
 							<format precision="0.001" scale_by="1"/>
 							<entity name="N_Total"/>
+						</item>
+						<item>
+							<format precision="0.001" scale_by="1"/>
+							<entity name="Total_Vaccines_Dispensed"/>
 						</item>
 					</table>
 				</stacked_container>
@@ -1574,6 +1570,21 @@ Susceptibility of an age cohort</doc>
 				<connector uid="236" angle="338.738">
 					<from>N</from>
 					<to>Per_Capita_Test</to>
+				</connector>
+				<aux background="#00FDFF" x="542.913" y="351.044" width="26.1494" height="26.1494" name="Mobility Reduction 05-14"/>
+				<aux background="#00FDFF" x="508.722" y="437.927" width="26.1494" height="26.1494" name="Mobility Reduction 30-44"/>
+				<aux background="#00FDFF" x="597.901" y="521.727" width="26.1494" height="26.1494" name="Mobility Reduction 65P"/>
+				<connector uid="237" angle="14.8647">
+					<from>&quot;Mobility_Reduction_30-44&quot;</from>
+					<to>Behavioural_Impact</to>
+				</connector>
+				<connector uid="238" angle="87.031">
+					<from>Mobility_Reduction_65P</from>
+					<to>Behavioural_Impact</to>
+				</connector>
+				<connector uid="239" angle="348.65">
+					<from>&quot;Mobility_Reduction_05-14&quot;</from>
+					<to>Behavioural_Impact</to>
 				</connector>
 				<alias font_style="italic" uid="23" x="1524.73" y="585.362" width="23.0039" height="23.0039">
 					<of>N</of>

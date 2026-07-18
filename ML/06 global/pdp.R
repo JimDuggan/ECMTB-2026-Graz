@@ -44,12 +44,19 @@ set.seed(2000)
 
 
 vars_categ <- c("UseCasesFlag",
-              "Vaccinate00_14",
-              "Vaccinate15_44",
-              "Vaccinate45_65P",
-              "MobilityReduction00_14",
-              "MobilityReduction15_44",
-              "MobilityReduction45_65P")
+              "VaccinateFlags_A00_04",
+              "VaccinateFlags_A05_14",
+              "VaccinateFlags_A15_29",
+              "VaccinateFlags_A30_44",
+              "VaccinateFlags_A45_64",
+              "VaccinateFlags_A65_Plus",
+              "MobilityReduction00_04",
+              "MobilityReduction05_14",
+              "MobilityReduction15_29",
+              "MobilityReduction30_44",
+              "MobilityReduction45_64",
+              "MobilityReduction65P"
+              )
 
 rf_pdp_categ <- model_profile(explainer_rf,
                               N=10000,

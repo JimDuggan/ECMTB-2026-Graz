@@ -1,8 +1,9 @@
 library(deSolve)
 library(dplyr)
 library(ggplot2)
+library(purrr)
 
-seirabv_model <- function(time, stocks, auxs){
+seir2v_model <- function(time, stocks, auxs){
   with(as.list(c(stocks, auxs)),{ 
     #convert the arrayed elements of stocks vector to a matrix
   
@@ -102,12 +103,75 @@ seirabv_model <- function(time, stocks, auxs){
     lambda <- Behavioural_Impact * Lambda_Stella
     names(lambda) <- names_rows
     
+
+
+    
+    # browser()
+    
+    H_Attack_Rate <- sum(a_states[,"Rh"])/sum(N)
+    
+    # Vaccine logistics
+    Target_Vaccines       <- Net_Population_Coverage * sum(N) * Vaccines_Per_Person
+    Total_Already_Started <- Vaccines_in_Production+Total_Vaccines_Produced
+    Production_Starts     <- (Target_Vaccines-Total_Already_Started) * 
+      Production_Setup_Responsiveness
+    Production_Delay      <- 1/Production_Delay_Fraction
+    Completions           <- Vaccines_in_Production/Production_Delay
+    
+    Distribution_Delay   <- 1/Distribution_Delay_Fraction
+    Becoming_Available_1 <- Vaccines_in_Storage_1/Distribution_Delay/2
+    Becoming_Available   <- Vaccines_in_Storage_2/Distribution_Delay/2
+    Vaccines_in_Storage  <- Vaccines_in_Storage_1+Vaccines_in_Storage_2
+    
+    
+    Vaccinate_Flags <- c(Vaccinate_Flag_00_04,
+                         Vaccinate_Flag_05_14,
+                         Vaccinate_Flag_15_29,
+                         Vaccinate_Flag_30_44,
+                         Vaccinate_Flag_45_64,
+                         Vaccinate_Flag_65P)
+    
+    Vaccines_Check <- sum(Vaccinate_Flags)
+    
+    if(Vaccines_Check > 0)
+      Vaccine_Proportions_Allocated <- Vaccinate_Flags*N/sum(Vaccinate_Flags*N)
+    else
+      Vaccine_Proportions_Allocated <- c(0,0,0,0,0,0)
+    
+    names(Vaccine_Proportions_Allocated) <- names_rows
+    
+    VTC <- 1
+    Available_Vaccines <- Vaccines_Ready_for_Use*Vaccine_Proportions_Allocated/VTC
+    
+    names(Available_Vaccines) <- names_rows
+    
+    VR                   <- 0 #(To be changed)
+    Vaccines_Dispensed   <- sum(VR)*Vaccines_Per_Person
+    
+    Vaccine_Rollout_Capacity_Fraction <- 0.10
+    Max_Vaccinations <- a_states[,"S"]*Vaccine_Rollout_Capacity_Fraction
+    VR <- purrr::map2_dbl(Available_Vaccines,Max_Vaccinations,~min(.x,.y))
+    
+
+    
+    # change total vaccines produced
+    dV_TP_dt <- Completions  
+    # change vaccines in production
+    dV_VIP_dt <- Production_Starts - Completions
+    # change vaccines in storage 1
+    dV_VIS1_dt <- Completions - Becoming_Available_1
+    # change vaccines in storage 2
+    dV_VIS2_dt <- Becoming_Available_1 - Becoming_Available
+    # change vaccines ready for use
+    dV_VRU_dt <- Becoming_Available - sum(VR) * Vaccines_Per_Person
+    # change total vaccines dispensed
+    dV_TVD_dt <- sum(VR) * Vaccines_Per_Person
     
     # transmission model flow calculations     
-    dSv_dt  <- c(0,0,0,0,0,0)
-    names(dSv_dt) <- names_rows
+    dV_dt  <- VR
+    names(dV_dt) <- names_rows
     
-    dS_dt   <-  -lambda * a_states[,"S"]
+    dS_dt   <-  -lambda * a_states[,"S"] - VR
     names(dS_dt) <- names_rows
     
     dE_dt   <- lambda * a_states[,"S"] - a_states[,"E"]/2.0
@@ -122,10 +186,17 @@ seirabv_model <- function(time, stocks, auxs){
     dRh_dt  <- H * a_states[,"I"]/2.0 
     names(dRh_dt) <- names_rows
     
-    # browser()
 
-    return (list(c(dS_dt,dSv_dt,dE_dt,dI_dt,dR_dt,dRh_dt,
-                   dRepI_dt,dRepH_dt),
+
+    return (list(c(dS_dt,dV_dt,dE_dt,dI_dt,dR_dt,dRh_dt,
+                   dRepI_dt,dRepH_dt,
+                   dV_TP_dt,dV_VIP_dt, dV_VIS1_dt,
+                   dV_VIS2_dt,dV_VRU_dt,
+                   dV_TVD_dt),
+                   Vaccines_in_Storage=Vaccines_in_Storage,
+                   Available_Vaccines=Available_Vaccines,
+                   Vaccine_Proportions_Allocated=Vaccine_Proportions_Allocated,
+                   H_Attack_Rate=H_Attack_Rate,
                    N,
                    Checksum=Checksum,
                    Lambda=lambda,
@@ -144,50 +215,69 @@ seirabv_model <- function(time, stocks, auxs){
 }
 
 # It's useful to wrap the call to ode with a function
-run_seirabv_model<- function(start=0, 
-                             finish=200,
-                             step=1/8,
-                             Mobility_Reduction_Flag_00_14=1,
-                             Mobility_Reduction_Flag_15_44=1,
-                             Mobility_Reduction_Flag_45_65P=1
+run_seir2v_model<- function(start=0, 
+                            finish=200,
+                            step=1/8,
+                            Net_Population_Coverage=0.5,
+                            Production_Setup_Responsiveness=0.05,
+                            Production_Delay_Fraction=0.05,
+                            Distribution_Delay_Fraction=0.05,
+                            Reporting_Fraction=0.7,
+                            Case_Reporting_Responsiveness=0.5,
+                            Hospitalisation_Reporting_Responsiveness=0.5,
+                            Use_Cases_Flag=1,
+                            Mobility_Reduction_Flag_00_14=1,
+                            Mobility_Reduction_Flag_15_44=1,
+                            Mobility_Reduction_Flag_45_65P=1,
+                            Vaccinate_Flag_00_14=0,
+                            Vaccinate_Flag_15_44=0,
+                            Vaccinate_Flag_45_65P=0,
+                            Susceptibility_Multiplier=1.0,
+                            Hospitalisation_Multiplier=1.0
                            ){
 
   # The age cohort sizes
   N <- c(N_00_04=42600,  N_05_14=91350,  N_15_29=182200,
          N_30_44=163300, N_45_64=235600, N_65P=191700) 
     
-  # The arrayed susceptible stocks
+  # The arrayed susceptible stocks, reduced by one for patients zero
   S <- c(S_00_04=N[[1]]-1, S_05_14=N[[2]]-1, S_15_29=N[[3]]-1,
          S_30_44=N[[4]]-1, S_45_64=N[[5]]-1, S_65P=N[[6]]-1) 
   
-  # The arrayed vaccinated stocks
-  Sv <- c(Sv_00_04=0, Sv_05_14=0, Sv_15_29=0,
-          Sv_30_44=0, Sv_45_64=0, Sv_65P=0)
+  # The arrayed vaccinated stocks, all zero
+  V <- c(V_00_04=0, V_05_14=0, V_15_29=0,
+          V_30_44=0, V_45_64=0, V_65P=0)
   
-  # The arrayed exposed stocks
+  # The arrayed exposed stocks, all zero
   E  <- c(E_00_04=0, E_05_14=0, E_15_29=0,
           E_30_44=0, E_45_64=0, E_65P=0)
   
-  # The arrayed infected stocks
+  # The arrayed infected stocks, all one
   I  <- c(I_00_04=1, I_05_14=1, I_15_29=1,
           I_30_44=1, I_45_64=1, I_65P=1)
   
-  # The arrayed recovered stocks
+  # The arrayed recovered stocks, all zero
   R  <- c(R_00_04=0, R_05_14=0, R_15_29=0,
           R_30_44=0, R_45_64=0, R_65P=0)
   
-  # The arrayed recovered hospital stocks
+  # The arrayed recovered hospital stocks, all zero
   Rh  <- c(Rh_00_04=0, Rh_05_14=0, Rh_15_29=0,
           Rh_30_44=0, Rh_45_64=0, Rh_65P=0)
   
   # Now add the 1-dimensional stocks
   one_d_stocks <- c(Reported_Incidence=0,
-                    Reported_Hospitalisations=0) 
+                    Reported_Hospitalisations=0,
+                    Total_Vaccines_Produced=0,
+                    Vaccines_in_Production=0,
+                    Vaccines_in_Storage_1=0,
+                    Vaccines_in_Storage_2=0,
+                    Vaccines_Ready_for_Use=0,
+                    Vaccines_Dispensed=0) 
   
 
   
   all_stocks <- c(S,
-                  Sv,
+                  V,
                   E,
                   I,
                   R,
@@ -204,30 +294,41 @@ run_seirabv_model<- function(start=0,
                N_30_44=N[["N_30_44"]],
                N_45_64=N[["N_45_64"]],
                N_65P=N[["N_65P"]],
-               Susceptibility_Multiplier=1.0,
-               Hospitalisation_Multiplier=1.0,
-               Reporting_Fraction=0.7,
-               Case_Reporting_Responsiveness=0.5,
-               Hospitalisation_Reporting_Responsiveness=0.1,
-               Use_Cases_Flag=1,
+               Susceptibility_Multiplier=Susceptibility_Multiplier,
+               Hospitalisation_Multiplier=Hospitalisation_Multiplier,
+               Reporting_Fraction=Reporting_Fraction,
+               Case_Reporting_Responsiveness=Case_Reporting_Responsiveness,
+               Hospitalisation_Reporting_Responsiveness=Hospitalisation_Reporting_Responsiveness,
+               Use_Cases_Flag=Use_Cases_Flag,
                Alpha_00_04=0.0403,
                Alpha_05_14=0.0403,
                Alpha_15_29=0.05,
                Alpha_30_44=0.0403,
-               Alpha_45_64=0.05888,
+               Alpha_45_64=0.0588845,
                Alpha_65P=0.0906,
                Mobility_Reduction_Flag_00_04=Mobility_Reduction_Flag_00_14,
                Mobility_Reduction_Flag_05_14=Mobility_Reduction_Flag_00_14,
                Mobility_Reduction_Flag_15_29=Mobility_Reduction_Flag_15_44,
                Mobility_Reduction_Flag_30_44=Mobility_Reduction_Flag_15_44,
                Mobility_Reduction_Flag_45_64=Mobility_Reduction_Flag_45_65P,
-               Mobility_Reduction_Flag_65P=Mobility_Reduction_Flag_45_65P
+               Mobility_Reduction_Flag_65P=Mobility_Reduction_Flag_45_65P,
+               Net_Population_Coverage=0.5,
+               Vaccines_Per_Person=1,
+               Production_Setup_Responsiveness=Production_Setup_Responsiveness,
+               Production_Delay_Fraction=Production_Delay_Fraction,
+               Distribution_Delay_Fraction=Distribution_Delay_Fraction,
+               Vaccinate_Flag_00_04=Vaccinate_Flag_00_14,
+               Vaccinate_Flag_05_14=Vaccinate_Flag_00_14,
+               Vaccinate_Flag_15_29=Vaccinate_Flag_15_44,
+               Vaccinate_Flag_30_44=Vaccinate_Flag_15_44,
+               Vaccinate_Flag_45_64=Vaccinate_Flag_45_65P,
+               Vaccinate_Flag_65P=Vaccinate_Flag_45_65P
                )
   
   
   sim <-data.frame(deSolve::ode(y=all_stocks, 
                                 times  = simtime, 
-                                func   = seirabv_model, 
+                                func   = seir2v_model, 
                                 parms  = auxs, 
                                 method = "euler"))
   
@@ -235,5 +336,5 @@ run_seirabv_model<- function(start=0,
 }
 
 # One single run, default values
-sim <- run_seirabv_model(finish = 400)
+# sim <- run_seir2v_model(Vaccinate_Flag_00_14 = 1)
 

@@ -38,7 +38,7 @@ rf_grid <- grid_space_filling(mtry(range=c(1,20)),
                               size=10)
 
 # Setup crossfold validation method
-cv_fold <- vfold_cv(sim_train,10)
+cv_fold <- vfold_cv(sim_train,5)
 
 # Choose metrics
 rf_mets <- metric_set(rmse)
